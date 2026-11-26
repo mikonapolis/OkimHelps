@@ -36,23 +36,76 @@ const {
 
 const app = express();
 
-const PORT = process.env.PORT || 3000;
+const isProduction =
+    process.env.NODE_ENV === "production";
+
+const PORT = Number(
+    process.env.PORT || 3000
+);
+
+const HOST = isProduction
+    ? "0.0.0.0"
+    : "127.0.0.1";
 
 const publicPath = path.join(
     __dirname,
     "public"
 );
 
-const isProduction =
-    process.env.NODE_ENV === "production";
+if (
+    !Number.isInteger(PORT) ||
+    PORT < 1 ||
+    PORT > 65535
+) {
+    throw new Error(
+        "Invalid server port."
+    );
+}
 
 if (
     !process.env.SESSION_SECRET ||
     process.env.SESSION_SECRET.length < 32
 ) {
     throw new Error(
-        "Configure a strong SESSION_SECRET in .env"
+        "Configure a strong SESSION_SECRET."
     );
+}
+
+if (isProduction) {
+    if (!process.env.APP_ORIGIN) {
+        throw new Error(
+            "APP_ORIGIN is required in production."
+        );
+    }
+
+    let appOrigin;
+
+    try {
+        appOrigin = new URL(
+            process.env.APP_ORIGIN
+        );
+    } catch {
+        throw new Error(
+            "Invalid APP_ORIGIN."
+        );
+    }
+
+    if (
+        appOrigin.protocol !== "https:" ||
+        appOrigin.origin !== process.env.APP_ORIGIN
+    ) {
+        throw new Error(
+            "Production APP_ORIGIN must be a valid HTTPS origin."
+        );
+    }
+
+    if (process.env.DB_SSL !== "true") {
+        throw new Error(
+            "Database SSL is required in production."
+        );
+    }
+
+    app.set("trust proxy", 1);
 }
 
 app.disable("x-powered-by");
@@ -61,9 +114,26 @@ app.use(securityHeaders);
 
 app.use(permissionsPolicy);
 
-app.use("/api", apiLimiter);
+app.get("/health", (req, res) => {
+    res.set(
+        "Cache-Control",
+        "no-store"
+    );
 
-app.use("/api", writeLimiter);
+    res.status(200).json({
+        status: "ok"
+    });
+});
+
+app.use(
+    "/api",
+    apiLimiter
+);
+
+app.use(
+    "/api",
+    writeLimiter
+);
 
 app.use(
     "/api/reports/export",
@@ -80,11 +150,14 @@ app.use(
     validateAPIRequest
 );
 
+const sessionStore = new PgSession({
+    pool,
+    tableName: "user_sessions",
+    createTableIfMissing: false
+});
+
 app.use(session({
-    store: new PgSession({
-        pool,
-        tableName: "user_sessions"
-    }),
+    store: sessionStore,
 
     name: "helpdesk.sid",
 
@@ -151,9 +224,14 @@ app.use(
 );
 
 app.get("/api/health", (req, res) => {
+    res.set(
+        "Cache-Control",
+        "no-store"
+    );
+
     res.json({
         success: true,
-        message: "HelpDesk Pro API is running!"
+        message: "OkimHelps API is running!"
     });
 });
 
@@ -172,7 +250,10 @@ app.get(
             });
 
         } catch (error) {
-            console.error(error.message);
+            console.error({
+                name: error.name,
+                code: error.code || null
+            });
 
             res.status(500).json({
                 success: false,
@@ -372,7 +453,10 @@ app.use((error, req, res, next) => {
         500: "An unexpected server error occurred."
     };
 
-    res.set("Cache-Control", "no-store");
+    res.set(
+        "Cache-Control",
+        "no-store"
+    );
 
     res.status(status).json({
         success: false,
@@ -380,17 +464,100 @@ app.use((error, req, res, next) => {
     });
 });
 
-app.listen(
+const server = app.listen(
     PORT,
-    "127.0.0.1",
+    HOST,
 
     () => {
         console.log(
-            `HelpDesk Pro is running on http://localhost:${PORT}`
+            "OkimHelps server started successfully."
+        );
+
+        console.log(
+            `Environment: ${process.env.NODE_ENV || "development"}`
+        );
+
+        console.log(
+            `Listening on ${HOST}:${PORT}`
         );
 
         console.log(
             "Security middleware enabled."
         );
+
+        if (!isProduction) {
+            console.log(
+                `Application URL: http://localhost:${PORT}`
+            );
+        }
     }
-)
+);
+
+let isShuttingDown = false;
+
+function shutdown(signal) {
+    if (isShuttingDown) {
+        return;
+    }
+
+    isShuttingDown = true;
+
+    console.log(
+        `${signal} received. Shutting down OkimHelps.`
+    );
+
+    const forceShutdown = setTimeout(() => {
+        console.error(
+            "Graceful shutdown timed out."
+        );
+
+        process.exit(1);
+    }, 10000);
+
+    forceShutdown.unref();
+
+    server.close(async error => {
+        try {
+            if (
+                typeof sessionStore.close === "function"
+            ) {
+                await sessionStore.close();
+            }
+
+            await pool.end();
+
+            clearTimeout(forceShutdown);
+
+            if (error) {
+                console.error(
+                    "Server shutdown failed."
+                );
+
+                process.exit(1);
+            }
+
+            console.log(
+                "OkimHelps stopped successfully."
+            );
+
+            process.exit(0);
+
+        } catch {
+            console.error(
+                "Unable to close database connections."
+            );
+
+            process.exit(1);
+        }
+    });
+}
+
+process.on(
+    "SIGTERM",
+    () => shutdown("SIGTERM")
+);
+
+process.on(
+    "SIGINT",
+    () => shutdown("SIGINT")
+);
