@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OkimHelps | SLA Management</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/tickets.css">
+    <link rel="stylesheet" href="css/sla.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="/css/okim-theme.css">
+<link rel="stylesheet" href="/css/okim-fixes.css">
+<script src="/js/theme.js" defer></script>
+    <script src="js/session.js" defer></script>
+    <script src="js/sla-integration.js" defer></script>
+    <script src="js/sla.js" defer></script>
+<link rel="stylesheet" href="/css/okim-theme.css">
+<link rel="stylesheet" href="/css/okim-fixes.css">
+<script src="/js/theme.js" defer></script>
+</head>
+<body>
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">
+                <i class="fa-solid fa-headset"></i>
+            </div>
+
+            <div>
+                <h2>helpdesk.</h2>
+                <span>SERVICE MANAGEMENT</span>
+            </div>
+        </div>
+
+        <div class="nav-label">WORKSPACE</div>
+
+        <nav class="navigation">
+
+            <a href="/" class="nav-link">
+                <i class="fa-solid fa-table-columns"></i>
+                <span>Overview</span>
+            </a>
+
+            <a href="/tickets.html" class="nav-link">
+                <i class="fa-solid fa-ticket"></i>
+                <span>All Tickets</span>
+            </a>
+
+            <a href="/tickets.html?scope=mine" class="nav-link">
+                <i class="fa-solid fa-user-clock"></i>
+                <span>My Tickets</span>
+            </a>
+
+            <a href="/archived.html" class="nav-link">
+                <i class="fa-solid fa-box-archive"></i>
+                <span>Archived Tickets</span>
+            </a>
+
+            <a href="/knowledge.html" class="nav-link">
+                <i class="fa-solid fa-book"></i>
+                <span>Knowledge Base</span>
+            </a>
+
+            <a href="/sla.html" class="nav-link active">
+                <i class="fa-solid fa-stopwatch"></i>
+                <span>SLA Management</span>
+            </a>
+
+        </nav>
+
+        <div class="nav-label">MANAGEMENT</div>
+
+        <nav class="navigation">
+
+            <button class="nav-link" disabled>
+                <i class="fa-solid fa-chart-simple"></i>
+                <span>Reports</span>
+            </button>
+
+            <a href="/users.html" class="nav-link">
+                <i class="fa-solid fa-users"></i>
+                <span>Users</span>
+            </a>
+
+            <a href="/departments.html" class="nav-link">
+                <i class="fa-solid fa-building"></i>
+                <span>Departments</span>
+            </a>
+
+            <button class="nav-link" disabled>
+                <i class="fa-solid fa-gear"></i>
+                <span>Settings</span>
+            </button>
+
+        </nav>
+
+        <div class="sidebar-footer">
+
+            <div class="avatar" id="profileAvatar">--</div>
+
+            <div class="profile-details">
+                <strong id="profileName">Loading...</strong>
+                <small id="profileRole"></small>
+            </div>
+
+            <button
+                type="button"
+                id="logoutButton"
+                class="logout-button"
+                aria-label="Sign out"
+                title="Sign out"
+            >
+                <i class="fa-solid fa-right-from-bracket"></i>
+            </button>
+
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button
+                    type="button"
+                    id="menuToggle"
+                    class="icon-button"
+                    aria-label="Toggle navigation"
+                    aria-controls="sidebar"
+                >
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <h3>Workspace / SLA Management</h3>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <span id="currentDate"></span>
+
+                <button
+                    type="button"
+                    id="refreshButton"
+                    class="secondary-button"
+                >
+                    <i class="fa-solid fa-rotate-right"></i>
+                    Refresh
+                </button>
+
+            </div>
+
+        </header>
+
+        <section class="dashboard">
+
+            <div class="page-heading">
+
+                <div>
+                    <h1>SLA management</h1>
+                    <p id="scopeDescription">
+                        Monitor service targets and ticket deadlines.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="sla-refresh-info">
+                <span>
+                    <i class="fa-solid fa-clock"></i>
+                    Auto-refresh every 60 seconds
+                </span>
+
+                <span id="lastUpdated" role="status">
+                    Retrieving SLA information...
+                </span>
+            </div>
+
+            <div id="slaPageError" class="sla-message error" hidden></div>
+
+            <div class="sla-stats-grid" id="slaStats">
+
+                <div class="sla-stat-card">
+
+                    <div class="sla-stat-icon purple">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+
+                    <div>
+                        <p>Overall Compliance</p>
+                        <h2 id="overallCompliance">--</h2>
+                        <small>Evaluated SLA targets</small>
+                    </div>
+
+                </div>
+
+                <div class="sla-stat-card">
+
+                    <div class="sla-stat-icon green">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+
+                    <div>
+                        <p>Within SLA</p>
+                        <h2 id="withinSLA">--</h2>
+                        <small>Active resolution targets</small>
+                    </div>
+
+                </div>
+
+                <div class="sla-stat-card">
+
+                    <div class="sla-stat-icon orange">
+                        <i class="fa-solid fa-hourglass-half"></i>
+                    </div>
+
+                    <div>
+                        <p>At Risk</p>
+                        <h2 id="atRisk">--</h2>
+                        <small>Active resolution targets</small>
+                    </div>
+
+                </div>
+
+                <div class="sla-stat-card">
+
+                    <div class="sla-stat-icon red">
+                        <i class="fa-solid fa-circle-exclamation"></i>
+                    </div>
+
+                    <div>
+                        <p>Breached</p>
+                        <h2 id="breached">--</h2>
+                        <small>Overdue active resolutions</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="sla-performance-grid">
+
+                <section class="panel">
+
+                    <div class="panel-header">
+                        <div>
+                            <h3>Compliance performance</h3>
+                            <p>Evaluated response and resolution targets</p>
+                        </div>
+                    </div>
+
+                    <div class="sla-panel-body">
+
+                        <div class="sla-compliance-item">
+
+                            <div class="sla-compliance-heading">
+                                <span>First response compliance</span>
+                                <strong id="responseCompliance">--</strong>
+                            </div>
+
+                            <div class="sla-progress">
+                                <div
+                                    id="responseComplianceBar"
+                                    class="sla-progress-fill blue"
+                                ></div>
+                            </div>
+
+                            <p id="responseComplianceInfo">
+                                No evaluated targets
+                            </p>
+
+                        </div>
+
+                        <div class="sla-compliance-item">
+
+                            <div class="sla-compliance-heading">
+                                <span>Resolution compliance</span>
+                                <strong id="resolutionCompliance">--</strong>
+                            </div>
+
+                            <div class="sla-progress">
+                                <div
+                                    id="resolutionComplianceBar"
+                                    class="sla-progress-fill green"
+                                ></div>
+                            </div>
+
+                            <p id="resolutionComplianceInfo">
+                                No evaluated targets
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <section class="panel">
+
+                    <div class="panel-header">
+                        <div>
+                            <h3>Service metrics</h3>
+                            <p>Response and resolution performance</p>
+                        </div>
+                    </div>
+
+                    <div class="sla-panel-body sla-metrics">
+
+                        <div>
+                            <span>Active tickets</span>
+                            <strong id="activeTickets">--</strong>
+                        </div>
+
+                        <div>
+                            <span>Average response time</span>
+                            <strong id="averageResponse">--</strong>
+                        </div>
+
+                        <div>
+                            <span>Average resolution time</span>
+                            <strong id="averageResolution">--</strong>
+                        </div>
+
+                        <div>
+                            <span>Responses at risk</span>
+                            <strong id="responseAtRisk">--</strong>
+                        </div>
+
+                        <div>
+                            <span>Overdue responses</span>
+                            <strong id="responseOverdue">--</strong>
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+            <section class="panel sla-panel">
+
+                <div class="panel-header">
+                    <div>
+                        <h3>SLA policies</h3>
+                        <p>
+                            Current service targets for each ticket priority.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="table-container">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Priority</th>
+                                <th>First Response</th>
+                                <th>Resolution</th>
+                                <th>Last Updated</th>
+                                <th>Updated By</th>
+                                <th id="policyActionsHeader" hidden>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="policyTable"></tbody>
+                    </table>
+
+                </div>
+
+                <div class="sla-panel-note">
+                    <i class="fa-solid fa-circle-info"></i>
+                    Policy changes apply to new tickets and eligible priority
+                    changes. Existing stored deadlines remain unchanged.
+                </div>
+
+            </section>
+
+            <section class="panel sla-panel">
+
+                <div class="panel-header">
+                    <div>
+                        <h3>Performance by priority</h3>
+                        <p>Resolution SLA breakdown</p>
+                    </div>
+                </div>
+
+                <div class="table-container">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Priority</th>
+                                <th>Total</th>
+                                <th>Within SLA</th>
+                                <th>At Risk</th>
+                                <th>Overdue</th>
+                                <th>Resolved on Time</th>
+                                <th>Resolved Late</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="priorityTable"></tbody>
+                    </table>
+
+                </div>
+
+            </section>
+
+            <section class="panel sla-panel">
+
+                <div class="panel-header">
+                    <div>
+                        <h3>Ticket SLA monitoring</h3>
+                        <p id="ticketCount">Loading tickets...</p>
+                    </div>
+                </div>
+
+                <div class="filter-section">
+
+                    <div class="search-container">
+
+                        <i class="fa-solid fa-magnifying-glass"></i>
+
+                        <input
+                            type="search"
+                            id="searchInput"
+                            maxlength="200"
+                            placeholder="Search tickets, requesters or technicians..."
+                            aria-label="Search SLA tickets"
+                        >
+
+                    </div>
+
+                    <div class="sla-filter-grid">
+
+                        <div class="filter-group">
+                            <label for="scopeFilter">Ticket scope</label>
+
+                            <select id="scopeFilter">
+                                <option value="active">Active tickets</option>
+                                <option value="completed">Completed tickets</option>
+                                <option value="all">All tickets</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label for="priorityFilter">Priority</label>
+
+                            <select id="priorityFilter">
+                                <option value="">All priorities</option>
+                                <option value="critical">Critical</option>
+                                <option value="high">High</option>
+                                <option value="medium">Medium</option>
+                                <option value="low">Low</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label for="statusFilter">Ticket status</label>
+
+                            <select id="statusFilter">
+                                <option value="">All statuses</option>
+                                <option value="open">Open</option>
+                                <option value="in_progress">In Progress</option>
+                                <option value="pending">Pending</option>
+                                <option value="resolved">Resolved</option>
+                                <option value="closed">Closed</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label for="categoryFilter">Category</label>
+
+                            <select id="categoryFilter">
+                                <option value="">All categories</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label for="responseFilter">Response SLA</label>
+
+                            <select id="responseFilter">
+                                <option value="">All results</option>
+                                <option value="within_sla">Within SLA</option>
+                                <option value="at_risk">At Risk</option>
+                                <option value="breached">Breached</option>
+                                <option value="met">Met</option>
+                                <option value="not_tracked">Not Tracked</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label for="resolutionFilter">Resolution SLA</label>
+
+                            <select id="resolutionFilter">
+                                <option value="">All results</option>
+                                <option value="within_sla">Within SLA</option>
+                                <option value="at_risk">At Risk</option>
+                                <option value="breached">Breached</option>
+                                <option value="met">Met</option>
+                                <option value="not_tracked">Not Tracked</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label for="sortFilter">Sort by</label>
+
+                            <select id="sortFilter">
+                                <option value="deadline">Resolution deadline</option>
+                                <option value="response_deadline">Response deadline</option>
+                                <option value="priority">Highest priority</option>
+                                <option value="newest">Newest first</option>
+                                <option value="oldest">Oldest first</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="filter-footer">
+
+                        <span id="filterIndicator">
+                            Showing active tickets
+                        </span>
+
+                        <button
+                            type="button"
+                            id="resetFilters"
+                            class="reset-button"
+                        >
+                            Reset filters
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="table-container">
+
+                    <table class="sla-ticket-table">
+
+                        <thead>
+                            <tr>
+                                <th>Ticket ID</th>
+                                <th>Subject</th>
+                                <th>Priority</th>
+                                <th>Assigned To</th>
+                                <th>Status</th>
+                                <th>Response SLA</th>
+                                <th>Resolution SLA</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="slaTicketTable"></tbody>
+
+                    </table>
+
+                </div>
+
+                <div class="pagination-container">
+
+                    <div class="pagination-info">
+
+                        <span id="paginationText">
+                            Showing 0 tickets
+                        </span>
+
+                        <div class="page-size">
+
+                            <label for="pageSize">
+                                Rows per page
+                            </label>
+
+                            <select id="pageSize">
+                                <option value="10">10</option>
+                                <option value="25">25</option>
+                                <option value="50">50</option>
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                    <div class="pagination-controls">
+
+                        <button
+                            type="button"
+                            id="previousPage"
+                            class="pagination-button"
+                            aria-label="Previous page"
+                            disabled
+                        >
+                            <i class="fa-solid fa-chevron-left"></i>
+                        </button>
+
+                        <div id="pageNumbers" class="page-numbers"></div>
+
+                        <button
+                            type="button"
+                            id="nextPage"
+                            class="pagination-button"
+                            aria-label="Next page"
+                            disabled
+                        >
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <footer class="footer">
+                OkimHelps &copy; 2026 |
+                IT Service Management System
+            </footer>
+
+        </section>
+
+    </main>
+
+    <dialog id="policyModal" class="ticket-modal">
+
+        <div class="modal-header">
+
+            <div>
+                <h2 id="policyModalTitle">Edit SLA policy</h2>
+                <p>Configure response and resolution targets.</p>
+            </div>
+
+            <button
+                type="button"
+                id="closePolicy"
+                class="icon-button"
+                aria-label="Close policy editor"
+            >
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+        </div>
+
+        <form id="policyForm">
+
+            <div class="modal-body">
+
+                <input type="hidden" id="policyPriority">
+
+                <div class="form-group">
+
+                    <label for="responseMinutes">
+                        First response target (minutes)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="responseMinutes"
+                        min="1"
+                        max="525600"
+                        step="1"
+                        required
+                    >
+
+                    <small id="responsePreview"></small>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="resolutionMinutes">
+                        Resolution target (minutes)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="resolutionMinutes"
+                        min="1"
+                        max="525600"
+                        step="1"
+                        required
+                    >
+
+                    <small id="resolutionPreview"></small>
+
+                </div>
+
+                <div class="sla-policy-notice">
+
+                    <i class="fa-solid fa-circle-info"></i>
+
+                    <span>
+                        Updating this policy will not automatically
+                        modify existing ticket deadlines.
+                    </span>
+
+                </div>
+
+                <p id="policyError" class="form-error" role="alert"></p>
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button
+                    type="button"
+                    id="cancelPolicy"
+                    class="cancel-button"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="submit"
+                    id="savePolicy"
+                    class="primary-button"
+                >
+                    Save Policy
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+    <dialog id="slaDetailModal" class="ticket-modal sla-detail-modal">
+
+        <div class="modal-header">
+
+            <div>
+                <h2 id="slaDetailTitle">Ticket SLA details</h2>
+                <p>Response and resolution deadlines</p>
+            </div>
+
+            <button
+                type="button"
+                id="closeDetail"
+                class="icon-button"
+                aria-label="Close SLA details"
+            >
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+        </div>
+
+        <div class="modal-body">
+            <div id="slaDetailContent"></div>
+        </div>
+
+        <div class="modal-footer">
+
+            <button
+                type="button"
+                id="closeDetailFooter"
+                class="cancel-button"
+            >
+                Close
+            </button>
+
+            <a href="/tickets.html" class="primary-button">
+                Go to Tickets
+            </a>
+
+        </div>
+
+    </dialog>
+
+    <div id="toast" class="toast" role="status" hidden></div>
+
+</body>
+</html>

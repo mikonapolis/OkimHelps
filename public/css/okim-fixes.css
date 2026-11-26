@@ -1,0 +1,359 @@
+:root {
+    --okim-blue: #3b82f6;
+    --okim-cyan: #22d3ee;
+}
+
+:root[data-theme="dark"] {
+    --okim-input: #0d1523;
+    --okim-panel: #101927;
+    --okim-border: #233044;
+    --okim-heading: #f1f5f9;
+    --okim-muted: #94a3b8;
+    --okim-hover: #162338;
+    --okim-soft-blue: #172e50;
+}
+
+:root[data-theme="light"] {
+    --okim-input: #f8fafc;
+    --okim-panel: #ffffff;
+    --okim-border: #dce4ee;
+    --okim-heading: #0f172a;
+    --okim-muted: #64748b;
+    --okim-hover: #f1f5f9;
+    --okim-soft-blue: #dbeafe;
+}
+
+body .brand h1,
+body .brand h2,
+body .brand h3,
+body .okim-brand-name {
+    display: block !important;
+    color: #f8fafc !important;
+    white-space: nowrap !important;
+    word-break: normal !important;
+    font-size: 21px !important;
+    line-height: 1.3 !important;
+    letter-spacing: -0.8px !important;
+}
+
+body .brand .okim-brand-accent {
+    display: inline !important;
+    color: #60a5fa !important;
+    font-size: inherit !important;
+    font-weight: inherit !important;
+    letter-spacing: inherit !important;
+    margin: 0 !important;
+}
+
+body .brand-icon {
+    background: linear-gradient(
+        145deg,
+        #3b82f6,
+        #1d4ed8
+    ) !important;
+
+    color: #ffffff !important;
+    border: 1px solid #60a5fa !important;
+    border-radius: 11px !important;
+}
+
+body select,
+body select:hover,
+body select:focus,
+body .filter-group select,
+body .form-group select,
+body .pagination select,
+body #pageSize {
+    color-scheme: inherit;
+    background: var(--okim-input) !important;
+    color: var(--okim-heading) !important;
+    border: 1px solid var(--okim-border) !important;
+    border-radius: 8px !important;
+}
+
+body select option {
+    background: var(--okim-panel) !important;
+    color: var(--okim-heading) !important;
+}
+
+body select:focus {
+    border-color: #3b82f6 !important;
+}
+
+body input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="range"]),
+body textarea {
+    background: var(--okim-input) !important;
+    border-color: var(--okim-border) !important;
+    color: var(--okim-heading) !important;
+}
+
+body input::placeholder,
+body textarea::placeholder {
+    color: var(--okim-muted) !important;
+}
+
+body .search-container,
+body .search-container input {
+    background: var(--okim-input) !important;
+    color: var(--okim-heading) !important;
+}
+
+body .search-container input {
+    border: none !important;
+}
+
+body .sla-dashboard-panel .stats-grid > *,
+body .sla-dashboard-panel .sla-stat-card,
+body .sla-dashboard-panel .stat-card,
+body .sla-dashboard-panel [class*="stat-card"],
+body .sla-dashboard-panel [class*="summary-card"],
+body .sla-dashboard-panel [class*="metric-card"],
+body .sla-dashboard-panel [class*="mini-card"],
+body .knowledge-stat-card,
+body .knowledge-stat,
+body .knowledge-stats > *,
+body .knowledge-stats-grid > *,
+body .knowledge-category-card,
+body .category-card,
+body #categoryCards > *,
+body .knowledge-article-card,
+body .article-card,
+body #articlesGrid > * {
+    background: var(--okim-panel) !important;
+    color: var(--okim-heading) !important;
+    border: 1px solid var(--okim-border) !important;
+    box-shadow: none !important;
+}
+
+body .sla-dashboard-panel strong,
+body .sla-dashboard-panel h2,
+body .sla-dashboard-panel h3,
+body .sla-dashboard-panel h4,
+body .knowledge-stat-card h2,
+body .knowledge-stat-card strong,
+body .knowledge-stat strong,
+body .knowledge-category-card h3,
+body .category-card h3,
+body .category-card h4,
+body #categoryCards strong,
+body #categoryCards h3,
+body #categoryCards h4,
+body .article-card h3 {
+    color: var(--okim-heading) !important;
+}
+
+body .sla-dashboard-panel small,
+body .sla-dashboard-panel p,
+body .knowledge-stat-card p,
+body .knowledge-stat-card small,
+body .category-card p,
+body .category-card small,
+body #categoryCards p,
+body #categoryCards small {
+    color: var(--okim-muted) !important;
+}
+
+body .knowledge-hero {
+    background:
+        radial-gradient(
+            ellipse at top right,
+            rgba(37, 99, 235, 0.18),
+            transparent 65%
+        ),
+        #101f36 !important;
+
+    border: 1px solid #263e60 !important;
+}
+
+body .knowledge-hero h1,
+body .knowledge-hero h2,
+body .knowledge-hero h3 {
+    color: #f8fafc !important;
+}
+
+body .knowledge-hero p {
+    color: #a9bed8 !important;
+}
+
+body .knowledge-hero [class*="eyebrow"],
+body .knowledge-hero [class*="label"] {
+    color: #67e8f9 !important;
+}
+
+body .knowledge-hero [class*="search"],
+body .knowledge-hero form {
+    background: #0d1523 !important;
+    border-color: #263e60 !important;
+    color: #f1f5f9 !important;
+}
+
+body .knowledge-hero input {
+    background: #0d1523 !important;
+    color: #f1f5f9 !important;
+    border: none !important;
+}
+
+body .knowledge-hero input::placeholder {
+    color: #94a3b8 !important;
+}
+
+body .knowledge-hero i {
+    color: #60a5fa;
+}
+
+body .knowledge-hero #searchButton,
+body #searchButton,
+body .knowledge-search-button {
+    background: #2563eb !important;
+    color: #ffffff !important;
+    border: 1px solid #3b82f6 !important;
+    border-radius: 8px !important;
+}
+
+body #searchButton:hover {
+    background: #1d4ed8 !important;
+}
+
+body .category-card [class*="icon"],
+body #categoryCards [class*="icon"],
+body .knowledge-category-icon,
+body .knowledge-stat-icon.purple,
+body .sla-stat-icon.purple,
+body .stat-icon.purple {
+    background: var(--okim-soft-blue) !important;
+    color: var(--okim-blue) !important;
+}
+
+body .category-card:hover,
+body #categoryCards > *:hover,
+body .article-card:hover {
+    background: var(--okim-hover) !important;
+    border-color: #3b82f6 !important;
+}
+
+body .action-button,
+body .action-btn,
+body .table-action,
+body .table-action-button {
+    background: var(--okim-input) !important;
+    color: #60a5fa !important;
+    border: 1px solid var(--okim-border) !important;
+    border-radius: 7px !important;
+}
+
+body .action-button:hover:not(:disabled),
+body .action-btn:hover:not(:disabled),
+body .table-action:hover:not(:disabled) {
+    background: var(--okim-soft-blue) !important;
+    border-color: #3b82f6 !important;
+}
+
+body .action-button.archive,
+body .action-btn.archive,
+body .archive-button,
+body .archive-btn {
+    background: rgba(234, 88, 12, 0.12) !important;
+    color: #fb923c !important;
+}
+
+body .restore-button,
+body .restore-btn,
+body .action-button.restore,
+body .action-btn.restore {
+    background: rgba(5, 150, 105, 0.12) !important;
+    color: #34d399 !important;
+}
+
+body .assignee-avatar,
+body .technician-avatar,
+body .assigned-avatar {
+    background: var(--okim-soft-blue) !important;
+    color: var(--okim-blue) !important;
+    border: 1px solid var(--okim-border) !important;
+}
+
+body .pagination-button,
+body .page-button,
+body .page-btn {
+    background: var(--okim-input) !important;
+    color: var(--okim-muted) !important;
+    border: 1px solid var(--okim-border) !important;
+}
+
+body .pagination-button.active,
+body .page-button.active,
+body .page-btn.active {
+    background: #2563eb !important;
+    color: #ffffff !important;
+    border-color: #3b82f6 !important;
+}
+
+body .login-panel,
+body .login-left,
+body .auth-left,
+body .auth-brand-panel,
+body .auth-visual,
+body .auth-sidebar,
+body .login-showcase,
+body .auth-showcase {
+    background:
+        radial-gradient(
+            ellipse at bottom right,
+            rgba(37, 99, 235, 0.19),
+            transparent 60%
+        ),
+        #0d1422 !important;
+}
+
+body .login-panel h1 span,
+body .login-left h1 span,
+body .auth-left h1 span,
+body .auth-brand-panel h1 span,
+body .auth-visual h1 span,
+body .login-showcase h1 span,
+body .auth-showcase h1 span {
+    color: #60a5fa !important;
+}
+
+body .auth-left [class*="eyebrow"],
+body .login-left [class*="eyebrow"],
+body .auth-showcase [class*="eyebrow"],
+body .auth-visual [class*="eyebrow"] {
+    color: #67e8f9 !important;
+}
+
+body .auth-icon,
+body .login-icon,
+body .form-icon {
+    background: var(--okim-soft-blue) !important;
+    color: #60a5fa !important;
+    border: 1px solid #26466d !important;
+}
+
+body .login-button,
+body .auth-button,
+body #loginButton,
+body #registerButton,
+body #loginForm button[type="submit"],
+body #registerForm button[type="submit"] {
+    background: #2563eb !important;
+    border-color: #3b82f6 !important;
+    color: #ffffff !important;
+}
+
+body .login-button:hover,
+body .auth-button:hover,
+body #loginForm button[type="submit"]:hover,
+body #registerForm button[type="submit"]:hover {
+    background: #1d4ed8 !important;
+}
+
+body .sidebar .profile-details {
+    min-width: 0;
+}
+
+body .sidebar .profile-details strong {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}

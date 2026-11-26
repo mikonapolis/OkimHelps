@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>OkimHelps | Knowledge Base</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/tickets.css">
+    <link rel="stylesheet" href="css/knowledge.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="/css/okim-theme.css">
+<link rel="stylesheet" href="/css/okim-fixes.css">
+<script src="/js/theme.js" defer></script>
+    <script src="js/session.js" defer></script>
+    <script src="js/knowledge.js" defer></script>
+<link rel="stylesheet" href="/css/okim-theme.css">
+<link rel="stylesheet" href="/css/okim-fixes.css">
+<script src="/js/theme.js" defer></script>
+</head>
+<body>
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">
+                <i class="fa-solid fa-headset"></i>
+            </div>
+
+            <div>
+                <h2>helpdesk.</h2>
+                <span>SERVICE MANAGEMENT</span>
+            </div>
+        </div>
+
+        <div class="nav-label">WORKSPACE</div>
+
+        <nav class="navigation">
+
+            <a href="/" class="nav-link">
+                <i class="fa-solid fa-table-columns"></i>
+                <span>Overview</span>
+            </a>
+
+            <a href="/tickets.html" class="nav-link">
+                <i class="fa-solid fa-ticket"></i>
+                <span>All Tickets</span>
+            </a>
+
+            <a href="/tickets.html?scope=mine" class="nav-link">
+                <i class="fa-solid fa-user-clock"></i>
+                <span>My Tickets</span>
+            </a>
+
+            <a href="/archived.html" class="nav-link">
+                <i class="fa-solid fa-box-archive"></i>
+                <span>Archived Tickets</span>
+            </a>
+
+            <a href="/knowledge.html" class="nav-link active">
+                <i class="fa-solid fa-book"></i>
+                <span>Knowledge Base</span>
+            </a>
+
+        </nav>
+
+        <div class="nav-label">MANAGEMENT</div>
+
+        <nav class="navigation">
+
+            <button class="nav-link" disabled>
+                <i class="fa-solid fa-chart-simple"></i>
+                <span>Reports</span>
+            </button>
+
+            <a href="/users.html" class="nav-link">
+                <i class="fa-solid fa-users"></i>
+                <span>Users</span>
+            </a>
+
+            <a href="/departments.html" class="nav-link">
+                <i class="fa-solid fa-building"></i>
+                <span>Departments</span>
+            </a>
+
+            <button class="nav-link" disabled>
+                <i class="fa-solid fa-gear"></i>
+                <span>Settings</span>
+            </button>
+
+        </nav>
+
+        <div class="sidebar-footer">
+
+            <div class="avatar" id="profileAvatar">--</div>
+
+            <div class="profile-details">
+                <strong id="profileName">Loading...</strong>
+                <small id="profileRole"></small>
+            </div>
+
+            <button
+                type="button"
+                id="logoutButton"
+                class="logout-button"
+                title="Sign out"
+                aria-label="Sign out"
+            >
+                <i class="fa-solid fa-right-from-bracket"></i>
+            </button>
+
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button
+                    id="menuToggle"
+                    class="icon-button"
+                    aria-label="Toggle navigation"
+                    aria-controls="sidebar"
+                >
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <h3>Workspace / Knowledge Base</h3>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <span id="currentDate"></span>
+
+                <button
+                    type="button"
+                    id="newArticleButton"
+                    class="primary-button"
+                    hidden
+                >
+                    <i class="fa-solid fa-plus"></i>
+                    New Article
+                </button>
+
+            </div>
+
+        </header>
+
+        <section class="dashboard">
+
+            <div class="page-heading">
+                <div>
+                    <h1>Knowledge base</h1>
+                    <p>
+                        Find solutions, troubleshooting guides
+                        and IT support resources.
+                    </p>
+                </div>
+            </div>
+
+            <section class="knowledge-hero">
+
+                <div class="knowledge-hero-content">
+
+                    <span class="knowledge-eyebrow">
+                        <i class="fa-solid fa-book-open"></i>
+                        OkimHelps KNOWLEDGE CENTER
+                    </span>
+
+                    <h2>How can we help you?</h2>
+
+                    <p>
+                        Explore our collection of articles
+                        and resolve common technical issues.
+                    </p>
+
+                    <div class="knowledge-search">
+
+                        <i class="fa-solid fa-magnifying-glass"></i>
+
+                        <input
+                            type="search"
+                            id="searchInput"
+                            maxlength="200"
+                            placeholder="Search for a solution..."
+                            aria-label="Search knowledge base"
+                        >
+
+                        <button
+                            type="button"
+                            id="searchButton"
+                        >
+                            Search
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="knowledge-hero-decoration">
+                    <i class="fa-solid fa-book-open-reader"></i>
+                </div>
+
+            </section>
+
+            <div class="knowledge-stats">
+
+                <div class="knowledge-stat">
+
+                    <div class="knowledge-stat-icon purple">
+                        <i class="fa-solid fa-file-lines"></i>
+                    </div>
+
+                    <div>
+                        <p>Published Articles</p>
+                        <h3 id="publishedArticles">0</h3>
+                    </div>
+
+                </div>
+
+                <div class="knowledge-stat">
+
+                    <div class="knowledge-stat-icon blue">
+                        <i class="fa-solid fa-eye"></i>
+                    </div>
+
+                    <div>
+                        <p>Total Article Views</p>
+                        <h3 id="totalViews">0</h3>
+                    </div>
+
+                </div>
+
+                <div class="knowledge-stat">
+
+                    <div class="knowledge-stat-icon green">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+
+                    <div>
+                        <p>Active Categories</p>
+                        <h3 id="activeCategories">0</h3>
+                    </div>
+
+                </div>
+
+                <div
+                    class="knowledge-stat"
+                    id="draftStat"
+                    hidden
+                >
+
+                    <div class="knowledge-stat-icon orange">
+                        <i class="fa-solid fa-file-pen"></i>
+                    </div>
+
+                    <div>
+                        <p>Available Drafts</p>
+                        <h3 id="draftArticles">0</h3>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <section class="knowledge-section">
+
+                <div class="knowledge-section-heading">
+
+                    <div>
+                        <h2>Browse by category</h2>
+                        <p>
+                            Explore articles by technical topic.
+                        </p>
+                    </div>
+
+                    <button
+                        type="button"
+                        id="allCategoriesButton"
+                        class="reset-button"
+                    >
+                        All categories
+                    </button>
+
+                </div>
+
+                <div
+                    class="knowledge-category-grid"
+                    id="categoryCards"
+                ></div>
+
+            </section>
+
+            <div class="knowledge-layout">
+
+                <section class="panel knowledge-articles-panel">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <h3>Explore articles</h3>
+                            <p id="articleCount">
+                                Loading articles...
+                            </p>
+                        </div>
+
+                        <button
+                            type="button"
+                            id="refreshButton"
+                            class="icon-button"
+                            title="Refresh articles"
+                            aria-label="Refresh articles"
+                        >
+                            <i class="fa-solid fa-rotate-right"></i>
+                        </button>
+
+                    </div>
+
+                    <div
+                        class="knowledge-tabs"
+                        id="articleTabs"
+                    >
+
+                        <button
+                            type="button"
+                            class="knowledge-tab active"
+                            data-scope="published"
+                            aria-pressed="true"
+                        >
+                            Published
+                        </button>
+
+                        <button
+                            type="button"
+                            class="knowledge-tab"
+                            data-scope="mine"
+                            aria-pressed="false"
+                            hidden
+                        >
+                            My Articles
+                        </button>
+
+                        <button
+                            type="button"
+                            class="knowledge-tab"
+                            data-scope="manage"
+                            aria-pressed="false"
+                            hidden
+                        >
+                            Manage Articles
+                        </button>
+
+                    </div>
+
+                    <div class="knowledge-filters">
+
+                        <div class="filter-group">
+
+                            <label for="categoryFilter">
+                                Category
+                            </label>
+
+                            <select id="categoryFilter">
+                                <option value="">
+                                    All categories
+                                </option>
+                            </select>
+
+                        </div>
+
+                        <div
+                            class="filter-group"
+                            id="statusFilterGroup"
+                            hidden
+                        >
+
+                            <label for="statusFilter">
+                                Status
+                            </label>
+
+                            <select id="statusFilter">
+                                <option value="">All statuses</option>
+                                <option value="published">Published</option>
+                                <option value="draft">Draft</option>
+                            </select>
+
+                        </div>
+
+                        <div class="filter-group">
+
+                            <label for="sortFilter">
+                                Sort by
+                            </label>
+
+                            <select id="sortFilter">
+                                <option value="newest">Newest first</option>
+                                <option value="updated">Recently updated</option>
+                                <option value="popular">Most viewed</option>
+                                <option value="helpful">Most helpful</option>
+                                <option value="title">Title (A-Z)</option>
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                    <div class="knowledge-filter-footer">
+
+                        <span id="filterIndicator">
+                            Showing published articles
+                        </span>
+
+                        <button
+                            type="button"
+                            id="resetFilters"
+                            class="reset-button"
+                        >
+                            <i class="fa-solid fa-filter-circle-xmark"></i>
+                            Reset filters
+                        </button>
+
+                    </div>
+
+                    <div
+                        id="articlesGrid"
+                        class="knowledge-article-grid"
+                        aria-live="polite"
+                    ></div>
+
+                    <div class="pagination-container">
+
+                        <div class="pagination-info">
+
+                            <span id="paginationText">
+                                Showing 0 articles
+                            </span>
+
+                            <div class="page-size">
+
+                                <label for="pageSize">
+                                    Articles per page
+                                </label>
+
+                                <select id="pageSize">
+                                    <option value="6">6</option>
+                                    <option value="12">12</option>
+                                    <option value="24">24</option>
+                                </select>
+
+                            </div>
+
+                        </div>
+
+                        <div class="pagination-controls">
+
+                            <button
+                                type="button"
+                                id="previousPage"
+                                class="pagination-button"
+                                aria-label="Previous page"
+                                disabled
+                            >
+                                <i class="fa-solid fa-chevron-left"></i>
+                            </button>
+
+                            <div
+                                id="pageNumbers"
+                                class="page-numbers"
+                            ></div>
+
+                            <button
+                                type="button"
+                                id="nextPage"
+                                class="pagination-button"
+                                aria-label="Next page"
+                                disabled
+                            >
+                                <i class="fa-solid fa-chevron-right"></i>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <aside class="knowledge-side-panel">
+
+                    <section class="panel">
+
+                        <div class="panel-header">
+                            <div>
+                                <h3>
+                                    <i class="fa-solid fa-fire knowledge-popular-icon"></i>
+                                    Popular articles
+                                </h3>
+                                <p>Frequently viewed solutions</p>
+                            </div>
+                        </div>
+
+                        <div
+                            id="popularArticles"
+                            class="popular-articles"
+                        ></div>
+
+                    </section>
+
+                    <section class="knowledge-support-card">
+
+                        <div class="knowledge-support-icon">
+                            <i class="fa-solid fa-headset"></i>
+                        </div>
+
+                        <h3>Still need help?</h3>
+
+                        <p>
+                            Can't find the solution you're
+                            looking for? Submit a support
+                            request to our IT team.
+                        </p>
+
+                        <a
+                            href="/tickets.html?action=new"
+                            class="primary-button"
+                        >
+                            <i class="fa-solid fa-ticket"></i>
+                            Create Support Ticket
+                        </a>
+
+                    </section>
+
+                </aside>
+
+            </div>
+
+            <footer class="footer">
+                OkimHelps &copy; 2026 |
+                IT Service Management System
+            </footer>
+
+        </section>
+
+    </main>
+
+    <dialog
+        id="articleModal"
+        class="ticket-modal knowledge-reader-modal"
+    >
+
+        <div class="modal-header">
+
+            <div>
+                <h2>Knowledge article</h2>
+                <p>IT support and troubleshooting guide</p>
+            </div>
+
+            <button
+                type="button"
+                id="closeArticle"
+                class="icon-button"
+                aria-label="Close article"
+            >
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+        </div>
+
+        <div class="modal-body">
+
+            <div
+                id="articleReader"
+                class="knowledge-reader"
+            ></div>
+
+            <section
+                id="articleFeedback"
+                class="knowledge-feedback"
+                hidden
+            >
+
+                <h3>Was this article helpful?</h3>
+
+                <p>
+                    Your feedback helps improve our
+                    knowledge base.
+                </p>
+
+                <div class="knowledge-vote-actions">
+
+                    <button
+                        type="button"
+                        id="helpfulButton"
+                        class="knowledge-vote-button"
+                        aria-pressed="false"
+                    >
+                        <i class="fa-regular fa-thumbs-up"></i>
+                        Yes
+                    </button>
+
+                    <button
+                        type="button"
+                        id="unhelpfulButton"
+                        class="knowledge-vote-button"
+                        aria-pressed="false"
+                    >
+                        <i class="fa-regular fa-thumbs-down"></i>
+                        No
+                    </button>
+
+                </div>
+
+                <p
+                    id="feedbackMessage"
+                    class="knowledge-message"
+                    role="status"
+                ></p>
+
+            </section>
+
+            <div class="knowledge-reader-support">
+
+                <i class="fa-solid fa-headset"></i>
+
+                <div>
+                    <h4>Still experiencing an issue?</h4>
+                    <p>
+                        Our IT support team can assist you.
+                    </p>
+                </div>
+
+                <a
+                    href="/tickets.html?action=new"
+                    class="secondary-button"
+                >
+                    Create Ticket
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="modal-footer">
+
+            <button
+                type="button"
+                id="closeArticleFooter"
+                class="cancel-button"
+            >
+                Close
+            </button>
+
+            <button
+                type="button"
+                id="editArticleButton"
+                class="primary-button"
+                hidden
+            >
+                <i class="fa-solid fa-pen-to-square"></i>
+                Edit Article
+            </button>
+
+        </div>
+
+    </dialog>
+
+    <dialog
+        id="editorModal"
+        class="ticket-modal knowledge-editor-modal"
+    >
+
+        <div class="modal-header">
+
+            <div>
+                <h2 id="editorTitle">Create new article</h2>
+                <p>
+                    Write a troubleshooting guide
+                    or IT support resource.
+                </p>
+            </div>
+
+            <button
+                type="button"
+                id="closeEditor"
+                class="icon-button"
+                aria-label="Close editor"
+            >
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+        </div>
+
+        <form id="articleForm">
+
+            <div class="modal-body">
+
+                <input
+                    type="hidden"
+                    id="articleId"
+                >
+
+                <div class="form-group">
+
+                    <label for="articleTitle">
+                        Article title *
+                    </label>
+
+                    <input
+                        type="text"
+                        id="articleTitle"
+                        maxlength="200"
+                        placeholder="Enter article title"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label for="articleCategory">
+                            Category *
+                        </label>
+
+                        <select
+                            id="articleCategory"
+                            required
+                        >
+                            <option value="">
+                                Select category
+                            </option>
+                        </select>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="articleStatus">
+                            Status *
+                        </label>
+
+                        <select
+                            id="articleStatus"
+                            required
+                        >
+                            <option value="draft">
+                                Draft
+                            </option>
+
+                            <option value="published">
+                                Published
+                            </option>
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="articleSummary">
+                        Summary *
+                    </label>
+
+                    <textarea
+                        id="articleSummary"
+                        rows="3"
+                        maxlength="500"
+                        placeholder="Provide a short article description..."
+                        required
+                    ></textarea>
+
+                    <div class="knowledge-character-count">
+                        <span id="summaryCount">0</span> / 500
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="articleContent">
+                        Article content *
+                    </label>
+
+                    <textarea
+                        id="articleContent"
+                        rows="12"
+                        maxlength="10000"
+                        placeholder="Write instructions, explanations and troubleshooting steps..."
+                        required
+                    ></textarea>
+
+                    <div class="knowledge-character-count">
+                        <span id="contentCount">0</span> / 10000
+                    </div>
+
+                </div>
+
+                <div class="knowledge-editor-notice">
+
+                    <i class="fa-solid fa-circle-info"></i>
+
+                    <span id="publicationNotice">
+                        Draft articles are visible only to
+                        administrators and authorized authors.
+                    </span>
+
+                </div>
+
+                <p
+                    id="editorError"
+                    class="form-error"
+                    role="alert"
+                ></p>
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button
+                    type="button"
+                    id="cancelEditor"
+                    class="cancel-button"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="submit"
+                    id="saveArticleButton"
+                    class="primary-button"
+                >
+                    Save Draft
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+    <div
+        id="toast"
+        class="toast"
+        role="status"
+        hidden
+    ></div>
+
+</body>
+</html>

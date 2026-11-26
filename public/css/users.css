@@ -1,0 +1,133 @@
+
+.user-filter-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.user-avatar {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: #ede9fe;
+    color: #7c3aed;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.user-information {
+    min-width: 0;
+}
+
+.user-information strong {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.user-information small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.role-tag {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.role-tag.admin {
+    background: #ede9fe;
+    color: #7c3aed;
+}
+
+.role-tag.technician {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.role-tag.employee {
+    background: #f4f4f5;
+    color: #52525b;
+}
+
+.account-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.account-status::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.account-status.active {
+    background: #d1fae5;
+    color: #047857;
+}
+
+.account-status.inactive {
+    background: #f4f4f5;
+    color: #71717a;
+}
+
+.account-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: #f5f3ff;
+    color: #6d28d9;
+    border: 1px solid #ede9fe;
+    border-radius: 9px;
+    padding: 14px;
+    margin-bottom: 15px;
+}
+
+.account-notice i {
+    margin-top: 3px;
+}
+
+.account-notice p {
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.form-group input[readonly],
+.form-group select:disabled {
+    background: #f4f4f5;
+    color: #71717a;
+    cursor: not-allowed;
+}
+
+@media (max-width: 900px) {
+    .user-filter-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .user-filter-grid {
+        grid-template-columns: 1fr;
+    }
+}

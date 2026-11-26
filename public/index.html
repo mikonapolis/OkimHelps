@@ -1,0 +1,315 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>OkimHelps | Dashboard</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="/css/okim-theme.css">
+<link rel="stylesheet" href="/css/okim-fixes.css">
+    <script src="/js/theme.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js" defer></script>
+    <script src="js/session.js" defer></script>
+    <script src="js/dashboard.js" defer></script>
+<link rel="stylesheet" href="/css/okim-theme.css">
+<link rel="stylesheet" href="/css/okim-fixes.css">
+<script src="/js/theme.js" defer></script>
+</head>
+<body>
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">
+                <i class="fa-solid fa-headset"></i>
+            </div>
+
+            <div>
+                <h2>helpdesk.</h2>
+                <span>SERVICE MANAGEMENT</span>
+            </div>
+        </div>
+
+        <div class="nav-label">WORKSPACE</div>
+
+        <nav class="navigation">
+
+            <a href="/" class="nav-link active">
+                <i class="fa-solid fa-table-columns"></i>
+                <span>Overview</span>
+            </a>
+
+            <a href="/tickets.html" class="nav-link">
+    <i class="fa-solid fa-ticket"></i>
+    <span>All Tickets</span>
+</a>
+
+            <button class="nav-link" disabled>
+                <i class="fa-solid fa-user-clock"></i>
+                <span>My Tickets</span>
+            </button>
+
+            <button class="nav-link" disabled>
+                <i class="fa-solid fa-book"></i>
+                <span>Knowledge Base</span>
+            </button>
+
+        </nav>
+
+        <div class="nav-label">MANAGEMENT</div>
+
+        <nav class="navigation">
+
+            <button class="nav-link" disabled>
+                <i class="fa-solid fa-chart-simple"></i>
+                <span>Reports</span>
+            </button>
+
+            <button class="nav-link" disabled>
+                <i class="fa-solid fa-users"></i>
+                <span>Users</span>
+            </button>
+
+            <button class="nav-link" disabled>
+                <i class="fa-solid fa-building"></i>
+                <span>Departments</span>
+            </button>
+
+            <button class="nav-link" disabled>
+                <i class="fa-solid fa-gear"></i>
+                <span>Settings</span>
+            </button>
+
+        </nav>
+
+   <div class="sidebar-footer">
+
+    <div class="avatar" id="profileAvatar">
+        --
+    </div>
+
+    <div class="profile-details">
+
+        <strong id="profileName">
+            Loading...
+        </strong>
+
+        <small id="profileRole"></small>
+
+    </div>
+
+    <button
+        type="button"
+        id="logoutButton"
+        class="logout-button"
+        title="Sign out"
+        aria-label="Sign out"
+    >
+        <i class="fa-solid fa-right-from-bracket"></i>
+    </button>
+
+</div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button
+                    id="menuToggle"
+                    class="icon-button"
+                    aria-label="Toggle navigation"
+                    aria-controls="sidebar"
+                >
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <h3>Workspace / Overview</h3>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <span id="currentDate"></span>
+
+               <a href="/tickets.html?action=new" class="primary-button">
+    <i class="fa-solid fa-plus"></i>
+    New Ticket
+</a>
+
+            </div>
+
+        </header>
+
+        <section class="dashboard">
+
+            <div class="page-heading">
+
+                <div>
+                    <h1>Service desk overview</h1>
+                    <p>Manage your support operations in one place.</p>
+                </div>
+
+                <div class="connection-status" id="connectionStatus" role="status">
+                    Connecting...
+                </div>
+
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+
+                    <div>
+                        <p>Total Tickets</p>
+                        <h2 id="totalTickets">—</h2>
+                        <small>All support requests</small>
+                    </div>
+
+                    <div class="stat-icon blue">
+                        <i class="fa-solid fa-ticket"></i>
+                    </div>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div>
+                        <p>Open Tickets</p>
+                        <h2 id="openTickets">—</h2>
+                        <small>Awaiting assistance</small>
+                    </div>
+
+                    <div class="stat-icon orange">
+                        <i class="fa-solid fa-folder-open"></i>
+                    </div>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div>
+                        <p>In Progress</p>
+                        <h2 id="progressTickets">—</h2>
+                        <small>Currently being handled</small>
+                    </div>
+
+                    <div class="stat-icon purple">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div>
+                        <p>Resolved Tickets</p>
+                        <h2 id="resolvedTickets">—</h2>
+                        <small>Successfully completed</small>
+                    </div>
+
+                    <div class="stat-icon green">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="charts-grid">
+
+                <div class="panel">
+
+                    <div class="panel-header">
+                        <div>
+                            <h3>Ticket Activity</h3>
+                            <p>Tickets created over the last seven days</p>
+                        </div>
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="activityChart"></canvas>
+                    </div>
+
+                </div>
+
+                <div class="panel">
+
+                    <div class="panel-header">
+                        <div>
+                            <h3>Ticket Priorities</h3>
+                            <p>Distribution of support requests</p>
+                        </div>
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="priorityChart"></canvas>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="panel tickets-panel">
+
+                <div class="panel-header">
+
+                    <div>
+                        <h3>Recent Tickets</h3>
+                        <p>Latest IT support requests</p>
+                    </div>
+
+                    <a href="/tickets.html" class="secondary-button">
+    View All
+    <i class="fa-solid fa-arrow-right"></i>
+</a>
+
+                </div>
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Ticket ID</th>
+                                <th>Subject</th>
+                                <th>Category</th>
+                                <th>Priority</th>
+                                <th>Status</th>
+                                <th>Created At</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="recentTickets">
+                            <tr>
+                                <td colspan="6" class="empty-state">
+                                    Loading tickets...
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+            <footer class="footer">
+                OkimHelps &copy; 2026 |
+                IT Service Management System
+            </footer>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

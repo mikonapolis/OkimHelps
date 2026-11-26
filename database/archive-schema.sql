@@ -1,0 +1,12 @@
+ALTER TABLE tickets
+ADD COLUMN IF NOT EXISTS is_archived BOOLEAN NOT NULL DEFAULT FALSE;
+
+ALTER TABLE tickets
+ADD COLUMN IF NOT EXISTS archived_at TIMESTAMPTZ;
+
+ALTER TABLE tickets
+ADD COLUMN IF NOT EXISTS archived_by INTEGER
+REFERENCES users(user_id) ON DELETE SET NULL;
+
+CREATE INDEX IF NOT EXISTS idx_tickets_is_archived
+ON tickets(is_archived);

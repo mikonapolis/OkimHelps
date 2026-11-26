@@ -1,0 +1,206 @@
+body:has(#loginForm),
+body:has(#registerForm) {
+    background: #080d17 !important;
+    color: #f1f5f9;
+}
+
+body:has(#loginForm) div:has(> .brand):has(h1),
+body:has(#registerForm) div:has(> .brand):has(h1) {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at bottom right,
+            rgba(37, 99, 235, 0.25),
+            transparent 55%
+        ),
+        radial-gradient(
+            ellipse at top left,
+            rgba(34, 211, 238, 0.06),
+            transparent 50%
+        ),
+        linear-gradient(
+            145deg,
+            #0d1422,
+            #101f36
+        ) !important;
+
+    border: 1px solid #233b5e !important;
+    border-radius: 24px;
+}
+
+body:has(#loginForm) div:has(> .brand):has(h1)::before,
+body:has(#registerForm) div:has(> .brand):has(h1)::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background-image:
+        linear-gradient(
+            rgba(96, 165, 250, 0.05) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(96, 165, 250, 0.05) 1px,
+            transparent 1px
+        );
+
+    background-size: 40px 40px;
+}
+
+body:has(#loginForm) h1,
+body:has(#registerForm) h1 {
+    color: #f8fafc !important;
+    letter-spacing: -2px;
+    line-height: 1.15;
+}
+
+body:has(#loginForm) h1 span,
+body:has(#registerForm) h1 span {
+    display: block;
+
+    background: linear-gradient(
+        90deg,
+        #60a5fa,
+        #22d3ee
+    ) !important;
+
+    background-clip: text !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent;
+    color: #60a5fa !important;
+}
+
+body:has(#loginForm) .brand-icon,
+body:has(#registerForm) .brand-icon {
+    background: linear-gradient(
+        145deg,
+        #3b82f6,
+        #1d4ed8
+    ) !important;
+
+    border: 1px solid #60a5fa !important;
+
+    box-shadow:
+        0 0 25px rgba(37, 99, 235, 0.2);
+}
+
+body:has(#loginForm) .brand h2,
+body:has(#registerForm) .brand h2 {
+    color: #f8fafc !important;
+    white-space: nowrap !important;
+}
+
+body:has(#loginForm) .okim-brand-accent,
+body:has(#registerForm) .okim-brand-accent {
+    display: inline !important;
+    color: #60a5fa !important;
+}
+
+body:has(#loginForm) [class*="eyebrow"],
+body:has(#registerForm) [class*="eyebrow"],
+body:has(#loginForm) [class*="kicker"],
+body:has(#registerForm) [class*="kicker"] {
+    color: #67e8f9 !important;
+    letter-spacing: 2px;
+}
+
+body:has(#loginForm) .fa-circle-check,
+body:has(#loginForm) .fa-check-circle,
+body:has(#loginForm) .fa-check,
+body:has(#registerForm) .fa-circle-check,
+body:has(#registerForm) .fa-check-circle,
+body:has(#registerForm) .fa-check {
+    color: #22d3ee !important;
+}
+
+body:has(#loginForm) p,
+body:has(#registerForm) p {
+    color: #94a3b8;
+}
+
+body:has(#loginForm) form label,
+body:has(#registerForm) form label {
+    color: #cbd5e1 !important;
+}
+
+body:has(#loginForm) input,
+body:has(#registerForm) input {
+    background: #101927 !important;
+    color: #f1f5f9 !important;
+
+    border: 1px solid #2b3b52 !important;
+    border-radius: 9px !important;
+
+    min-height: 46px;
+}
+
+body:has(#loginForm) input:focus,
+body:has(#registerForm) input:focus {
+    border-color: #3b82f6 !important;
+
+    box-shadow:
+        0 0 0 3px rgba(59, 130, 246, 0.15)
+        !important;
+}
+
+body:has(#loginForm) input:-webkit-autofill,
+body:has(#registerForm) input:-webkit-autofill {
+    -webkit-box-shadow:
+        0 0 0 1000px #101927 inset !important;
+
+    -webkit-text-fill-color: #f1f5f9 !important;
+    caret-color: #f1f5f9;
+}
+
+#loginForm button[type="submit"],
+#registerForm button[type="submit"] {
+    background: linear-gradient(
+        100deg,
+        #2563eb,
+        #3b82f6
+    ) !important;
+
+    color: #ffffff !important;
+    border: 1px solid #60a5fa !important;
+    border-radius: 9px !important;
+    min-height: 46px;
+
+    box-shadow:
+        0 5px 20px rgba(37, 99, 235, 0.2);
+
+    transition: 0.2s ease;
+}
+
+#loginForm button[type="submit"]:hover,
+#registerForm button[type="submit"]:hover {
+    background: #1d4ed8 !important;
+
+    box-shadow:
+        0 5px 25px rgba(37, 99, 235, 0.35);
+}
+
+body:has(#loginForm) [class*="auth-icon"],
+body:has(#loginForm) [class*="form-icon"],
+body:has(#loginForm) [class*="login-icon"],
+body:has(#registerForm) [class*="auth-icon"],
+body:has(#registerForm) [class*="form-icon"] {
+    background: #172e50 !important;
+    color: #60a5fa !important;
+    border: 1px solid #26466d !important;
+}
+
+body:has(#loginForm) a,
+body:has(#registerForm) a {
+    color: #60a5fa;
+}
+
+body:has(#loginForm) a:hover,
+body:has(#registerForm) a:hover {
+    color: #22d3ee;
+}

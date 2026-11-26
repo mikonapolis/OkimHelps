@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OkimHelps | Reports & Analytics</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/tickets.css">
+    <link rel="stylesheet" href="/css/reports.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="/css/okim-theme.css">
+<link rel="stylesheet" href="/css/okim-fixes.css">
+<script src="/js/theme.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js" defer></script>
+    <script src="/js/session.js" defer></script>
+    <script src="/js/reports.js" defer></script>
+<link rel="stylesheet" href="/css/okim-theme.css">
+<link rel="stylesheet" href="/css/okim-fixes.css">
+<script src="/js/theme.js" defer></script>
+</head>
+<body>
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">
+                <i class="fa-solid fa-headset"></i>
+            </div>
+            <div>
+                <h2>helpdesk.</h2>
+                <span>SERVICE MANAGEMENT</span>
+            </div>
+        </div>
+
+        <div class="nav-label">WORKSPACE</div>
+
+        <nav class="navigation">
+            <a href="/" class="nav-link">
+                <i class="fa-solid fa-table-columns"></i>
+                <span>Overview</span>
+            </a>
+
+            <a href="/tickets.html" class="nav-link">
+                <i class="fa-solid fa-ticket"></i>
+                <span>All Tickets</span>
+            </a>
+
+            <a href="/tickets.html?scope=mine" class="nav-link">
+                <i class="fa-solid fa-user-clock"></i>
+                <span>My Tickets</span>
+            </a>
+
+            <a href="/archived.html" class="nav-link">
+                <i class="fa-solid fa-box-archive"></i>
+                <span>Archived Tickets</span>
+            </a>
+
+            <a href="/knowledge.html" class="nav-link">
+                <i class="fa-solid fa-book"></i>
+                <span>Knowledge Base</span>
+            </a>
+
+            <a href="/sla.html" class="nav-link">
+                <i class="fa-solid fa-stopwatch"></i>
+                <span>SLA Management</span>
+            </a>
+        </nav>
+
+        <div class="nav-label">MANAGEMENT</div>
+
+        <nav class="navigation">
+            <a href="/reports.html" class="nav-link active">
+                <i class="fa-solid fa-chart-simple"></i>
+                <span>Reports</span>
+            </a>
+
+            <a href="/users.html" class="nav-link">
+                <i class="fa-solid fa-users"></i>
+                <span>Users</span>
+            </a>
+
+            <a href="/departments.html" class="nav-link">
+                <i class="fa-solid fa-building"></i>
+                <span>Departments</span>
+            </a>
+
+            <button class="nav-link" disabled>
+                <i class="fa-solid fa-gear"></i>
+                <span>Settings</span>
+            </button>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="avatar" id="profileAvatar">--</div>
+
+            <div class="profile-details">
+                <strong id="profileName">Loading...</strong>
+                <small id="profileRole"></small>
+            </div>
+
+            <button
+                type="button"
+                id="logoutButton"
+                class="logout-button"
+                title="Sign out"
+                aria-label="Sign out"
+            >
+                <i class="fa-solid fa-right-from-bracket"></i>
+            </button>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <button
+                    type="button"
+                    id="menuToggle"
+                    class="icon-button"
+                    aria-label="Toggle navigation"
+                    aria-controls="sidebar"
+                >
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <h3>Management / Reports</h3>
+            </div>
+
+            <div class="topbar-right">
+                <span id="currentDate"></span>
+
+                <button
+                    type="button"
+                    id="refreshButton"
+                    class="secondary-button"
+                >
+                    <i class="fa-solid fa-rotate-right"></i>
+                    Refresh
+                </button>
+
+                <button
+                    type="button"
+                    id="exportButton"
+                    class="primary-button"
+                    disabled
+                >
+                    <i class="fa-solid fa-download"></i>
+                    Export CSV
+                </button>
+            </div>
+
+        </header>
+
+        <section class="dashboard">
+
+            <div class="page-heading">
+                <div>
+                    <h1>Reports & analytics</h1>
+                    <p>
+                        Monitor IT service performance and
+                        discover actionable management insights.
+                    </p>
+                </div>
+            </div>
+
+            <section class="report-filter-panel">
+
+                <form id="reportFilterForm">
+
+                    <div class="report-filter-grid">
+
+                        <div class="filter-group">
+                            <label for="periodPreset">
+                                Reporting period
+                            </label>
+
+                            <select id="periodPreset">
+                                <option value="today">Today</option>
+                                <option value="7days">Last 7 days</option>
+                                <option value="30days" selected>Last 30 days</option>
+                                <option value="90days">Last 90 days</option>
+                                <option value="month">This month</option>
+                                <option value="year">This year</option>
+                                <option value="custom">Custom range</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label for="startDate">Start date</label>
+                            <input type="date" id="startDate" required>
+                        </div>
+
+                        <div class="filter-group">
+                            <label for="endDate">End date</label>
+                            <input type="date" id="endDate" required>
+                        </div>
+
+                        <div class="filter-group">
+                            <label for="grouping">Trend grouping</label>
+
+                            <select id="grouping">
+                                <option value="auto">Automatic</option>
+                                <option value="daily">Daily</option>
+                                <option value="monthly">Monthly</option>
+                            </select>
+                        </div>
+
+                        <button
+                            type="submit"
+                            id="applyFilters"
+                            class="primary-button"
+                        >
+                            <i class="fa-solid fa-filter"></i>
+                            Apply Filters
+                        </button>
+
+                    </div>
+
+                    <div class="report-filter-footer">
+                        <span>
+                            <i class="fa-solid fa-globe"></i>
+                            UAE timezone · Archived tickets included
+                        </span>
+
+                        <span id="lastUpdated" role="status">
+                            Loading reports...
+                        </span>
+                    </div>
+
+                </form>
+
+            </section>
+
+            <p
+                id="reportError"
+                class="report-error"
+                role="alert"
+                hidden
+            ></p>
+
+            <div class="report-period" id="selectedPeriod"></div>
+
+            <div id="reportContent" hidden>
+
+                <div id="summaryCards" class="report-stat-grid"></div>
+
+                <div class="report-chart-grid">
+
+                    <section class="panel report-wide">
+
+                        <div class="panel-header">
+                            <div>
+                                <h3>Ticket volume trends</h3>
+                                <p>
+                                    Created and recorded resolution events
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="report-chart report-chart-large">
+                            <canvas
+                                id="trendsChart"
+                                role="img"
+                                aria-label="Ticket creation and resolution trends"
+                            ></canvas>
+                        </div>
+
+                    </section>
+
+                    <section class="panel">
+
+                        <div class="panel-header">
+                            <div>
+                                <h3>Category distribution</h3>
+                                <p>Support requests by category</p>
+                            </div>
+                        </div>
+
+                        <div class="report-chart">
+                            <canvas
+                                id="categoryChart"
+                                role="img"
+                                aria-label="Tickets by category"
+                            ></canvas>
+                        </div>
+
+                    </section>
+
+                    <section class="panel">
+
+                        <div class="panel-header">
+                            <div>
+                                <h3>Priority distribution</h3>
+                                <p>Ticket urgency breakdown</p>
+                            </div>
+                        </div>
+
+                        <div class="report-chart">
+                            <canvas
+                                id="priorityChart"
+                                role="img"
+                                aria-label="Tickets by priority"
+                            ></canvas>
+                        </div>
+
+                    </section>
+
+                    <section class="panel">
+
+                        <div class="panel-header">
+                            <div>
+                                <h3>Ticket status</h3>
+                                <p>Current status of selected tickets</p>
+                            </div>
+                        </div>
+
+                        <div class="report-chart">
+                            <canvas
+                                id="statusChart"
+                                role="img"
+                                aria-label="Tickets by status"
+                            ></canvas>
+                        </div>
+
+                    </section>
+
+                    <section class="panel">
+
+                        <div class="panel-header">
+                            <div>
+                                <h3>SLA performance</h3>
+                                <p>Evaluated service targets</p>
+                            </div>
+                        </div>
+
+                        <div
+                            id="slaPerformance"
+                            class="report-sla-body"
+                        ></div>
+
+                    </section>
+
+                    <section class="panel report-wide">
+
+                        <div class="panel-header">
+                            <div>
+                                <h3>Tickets by department</h3>
+                                <p>Active and completed support requests</p>
+                            </div>
+                        </div>
+
+                        <div class="report-chart report-chart-large">
+                            <canvas
+                                id="departmentChart"
+                                role="img"
+                                aria-label="Department ticket volumes"
+                            ></canvas>
+                        </div>
+
+                    </section>
+
+                </div>
+
+                <section class="panel report-panel">
+
+                    <div class="panel-header">
+                        <div>
+                            <h3>Department performance</h3>
+                            <p>Based on requesters' current departments</p>
+                        </div>
+
+                        <button
+                            type="button"
+                            class="secondary-button"
+                            data-export="departments"
+                        >
+                            <i class="fa-solid fa-download"></i>
+                            CSV
+                        </button>
+                    </div>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Department</th>
+                                    <th>Total</th>
+                                    <th>Active</th>
+                                    <th>Completed</th>
+                                    <th>Archived</th>
+                                    <th>Resolution Rate</th>
+                                    <th>Avg. Resolution</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="departmentTable"></tbody>
+                        </table>
+                    </div>
+
+                </section>
+
+                <section class="panel report-panel">
+
+                    <div class="panel-header">
+                        <div>
+                            <h3>Technician workload and performance</h3>
+                            <p>Based on each ticket's recorded assignee</p>
+                        </div>
+
+                        <button
+                            type="button"
+                            class="secondary-button"
+                            data-export="technicians"
+                        >
+                            <i class="fa-solid fa-download"></i>
+                            CSV
+                        </button>
+                    </div>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Assignee</th>
+                                    <th>Assigned</th>
+                                    <th>Active</th>
+                                    <th>Completed</th>
+                                    <th>Resolution Rate</th>
+                                    <th>Avg. Resolution</th>
+                                    <th>Resolution SLA</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="technicianTable"></tbody>
+                        </table>
+                    </div>
+
+                </section>
+
+                <section class="panel report-panel">
+
+                    <div class="panel-header">
+                        <div>
+                            <h3>Knowledge Base performance</h3>
+                            <p>Lifetime statistics, independent of date filters</p>
+                        </div>
+
+                        <button
+                            type="button"
+                            class="secondary-button"
+                            data-export="knowledge"
+                        >
+                            <i class="fa-solid fa-download"></i>
+                            CSV
+                        </button>
+                    </div>
+
+                    <div
+                        id="knowledgeCards"
+                        class="report-stat-grid report-knowledge-grid"
+                    ></div>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Article</th>
+                                    <th>Category</th>
+                                    <th>Author</th>
+                                    <th>Views</th>
+                                    <th>Helpful</th>
+                                    <th>Unhelpful</th>
+                                    <th>Helpfulness</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="knowledgeTable"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="report-note">
+                        Displays up to 20 published articles ranked by views.
+                    </div>
+
+                </section>
+
+                <section class="panel report-panel">
+
+                    <div class="panel-header">
+                        <div>
+                            <h3>Export reports</h3>
+                            <p>Download report data for further analysis.</p>
+                        </div>
+                    </div>
+
+                    <div
+                        id="exportCards"
+                        class="report-export-grid"
+                    ></div>
+
+                </section>
+
+                <section class="report-methodology">
+
+                    <i class="fa-solid fa-circle-info"></i>
+
+                    <div>
+                        <h4>About these reports</h4>
+
+                        <p>
+                            Ticket summary statistics use the creation date
+                            and current ticket outcomes. Archived tickets
+                            are included. Trends use creation and recorded
+                            resolution dates separately.
+                        </p>
+
+                        <p>
+                            Department and assignee information reflects
+                            current records. Historical SLA estimates are
+                            included, and Knowledge Base statistics are
+                            cumulative.
+                        </p>
+                    </div>
+
+                </section>
+
+            </div>
+
+            <footer class="footer">
+                OkimHelps &copy; 2026 |
+                IT Service Management System
+            </footer>
+
+        </section>
+
+    </main>
+
+    <dialog id="exportModal" class="ticket-modal report-export-modal">
+
+        <div class="modal-header">
+            <div>
+                <h2>Export report</h2>
+                <p>Download a CSV file compatible with Excel.</p>
+            </div>
+
+            <button
+                type="button"
+                id="closeExport"
+                class="icon-button"
+                aria-label="Close export dialog"
+            >
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <form id="exportForm">
+
+            <div class="modal-body">
+
+                <div class="form-group">
+                    <label for="exportType">Report type</label>
+
+                    <select id="exportType">
+                        <option value="tickets">Ticket Details</option>
+                        <option value="summary">Executive Summary</option>
+                        <option value="departments">Department Performance</option>
+                        <option value="technicians">Technician Performance</option>
+                        <option value="categories">Category Distribution</option>
+                        <option value="priorities">Priority Distribution</option>
+                        <option value="statuses">Status Distribution</option>
+                        <option value="trends">Ticket Trends</option>
+                        <option value="sla">SLA Performance</option>
+                        <option value="knowledge">Knowledge Base</option>
+                    </select>
+                </div>
+
+                <div class="report-export-preview">
+                    <i class="fa-solid fa-file-csv"></i>
+
+                    <div>
+                        <strong>CSV spreadsheet</strong>
+                        <p id="exportPeriod"></p>
+                    </div>
+                </div>
+
+                <p class="report-note">
+                    Reports may contain confidential support information.
+                    Store and share exported files responsibly.
+                </p>
+
+                <p id="exportError" class="form-error" role="alert"></p>
+
+            </div>
+
+            <div class="modal-footer">
+                <button
+                    type="button"
+                    id="cancelExport"
+                    class="cancel-button"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="submit"
+                    id="downloadCSV"
+                    class="primary-button"
+                >
+                    <i class="fa-solid fa-download"></i>
+                    Download CSV
+                </button>
+            </div>
+
+        </form>
+
+    </dialog>
+
+    <div id="toast" class="toast" role="status" hidden></div>
+
+</body>
+</html>

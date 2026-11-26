@@ -1,0 +1,453 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>OkimHelps | Archived Tickets</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/tickets.css">
+    <link rel="stylesheet" href="css/comments.css">
+    <link rel="stylesheet" href="css/archived.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="/css/okim-theme.css">
+<link rel="stylesheet" href="/css/okim-fixes.css">
+    <script src="/js/theme.js" defer></script>
+    <script src="js/session.js" defer></script>
+    <script src="js/activity.js" defer></script>
+    <script src="js/archived.js" defer></script>
+<link rel="stylesheet" href="/css/okim-theme.css">
+<link rel="stylesheet" href="/css/okim-fixes.css">
+<script src="/js/theme.js" defer></script>
+</head>
+<body>
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">
+                <i class="fa-solid fa-headset"></i>
+            </div>
+
+            <div>
+                <h2>helpdesk.</h2>
+                <span>SERVICE MANAGEMENT</span>
+            </div>
+        </div>
+
+        <div class="nav-label">WORKSPACE</div>
+
+        <nav class="navigation">
+
+            <a href="/" class="nav-link">
+                <i class="fa-solid fa-table-columns"></i>
+                <span>Overview</span>
+            </a>
+
+            <a href="/tickets.html" class="nav-link">
+                <i class="fa-solid fa-ticket"></i>
+                <span>All Tickets</span>
+            </a>
+
+            <a href="/tickets.html?scope=mine" class="nav-link">
+                <i class="fa-solid fa-user-clock"></i>
+                <span>My Tickets</span>
+            </a>
+
+            <a href="/archived.html" class="nav-link active">
+                <i class="fa-solid fa-box-archive"></i>
+                <span>Archived Tickets</span>
+            </a>
+
+            <button class="nav-link" disabled>
+                <i class="fa-solid fa-book"></i>
+                <span>Knowledge Base</span>
+            </button>
+
+        </nav>
+
+        <div class="nav-label">MANAGEMENT</div>
+
+        <nav class="navigation">
+
+            <button class="nav-link" disabled>
+                <i class="fa-solid fa-chart-simple"></i>
+                <span>Reports</span>
+            </button>
+
+            <a href="/users.html" class="nav-link">
+                <i class="fa-solid fa-users"></i>
+                <span>Users</span>
+            </a>
+
+            <a href="/departments.html" class="nav-link">
+                <i class="fa-solid fa-building"></i>
+                <span>Departments</span>
+            </a>
+
+            <button class="nav-link" disabled>
+                <i class="fa-solid fa-gear"></i>
+                <span>Settings</span>
+            </button>
+
+        </nav>
+
+        <div class="sidebar-footer">
+
+            <div class="avatar" id="profileAvatar">--</div>
+
+            <div class="profile-details">
+                <strong id="profileName">Loading...</strong>
+                <small id="profileRole"></small>
+            </div>
+
+            <button
+                type="button"
+                id="logoutButton"
+                class="logout-button"
+                title="Sign out"
+                aria-label="Sign out"
+            >
+                <i class="fa-solid fa-right-from-bracket"></i>
+            </button>
+
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button
+                    id="menuToggle"
+                    class="icon-button"
+                    aria-label="Toggle navigation"
+                    aria-controls="sidebar"
+                >
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <h3>Workspace / Archived Tickets</h3>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <span id="currentDate"></span>
+
+                <a href="/tickets.html" class="secondary-button">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    All Tickets
+                </a>
+
+            </div>
+
+        </header>
+
+        <section class="dashboard">
+
+            <div class="page-heading">
+                <div>
+                    <h1>Archived tickets</h1>
+
+                    <p>
+                        View and recover archived support requests.
+                    </p>
+                </div>
+            </div>
+
+            <div class="stats-grid archive-stats">
+
+                <div class="stat-card">
+
+                    <div>
+                        <p>Archived Tickets</p>
+                        <h2 id="totalArchived">0</h2>
+                        <small>Currently archived</small>
+                    </div>
+
+                    <div class="stat-icon purple">
+                        <i class="fa-solid fa-box-archive"></i>
+                    </div>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div>
+                        <p>Archived This Month</p>
+                        <h2 id="archivedThisMonth">0</h2>
+                        <small>Current calendar month</small>
+                    </div>
+
+                    <div class="stat-icon blue">
+                        <i class="fa-solid fa-calendar-days"></i>
+                    </div>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div>
+                        <p>Restored Tickets</p>
+                        <h2 id="totalRestored">0</h2>
+                        <small>Unique tickets restored</small>
+                    </div>
+
+                    <div class="stat-icon green">
+                        <i class="fa-solid fa-box-open"></i>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="panel">
+
+                <div class="panel-header">
+
+                    <div>
+                        <h3>Archived support requests</h3>
+                        <p id="archiveCount">Loading tickets...</p>
+                    </div>
+
+                    <button
+                        class="secondary-button"
+                        id="refreshButton"
+                    >
+                        <i class="fa-solid fa-rotate-right"></i>
+                        Refresh
+                    </button>
+
+                </div>
+
+                <div class="filter-section">
+
+                    <div class="search-container">
+
+                        <i class="fa-solid fa-magnifying-glass"></i>
+
+                        <input
+                            type="search"
+                            id="searchInput"
+                            maxlength="200"
+                            placeholder="Search archived tickets..."
+                            aria-label="Search archived tickets"
+                        >
+
+                    </div>
+
+                    <div class="archive-filter-grid">
+
+                        <div class="filter-group">
+
+                            <label for="priorityFilter">
+                                Priority
+                            </label>
+
+                            <select id="priorityFilter">
+                                <option value="">All priorities</option>
+                                <option value="low">Low</option>
+                                <option value="medium">Medium</option>
+                                <option value="high">High</option>
+                                <option value="critical">Critical</option>
+                            </select>
+
+                        </div>
+
+                        <div class="filter-group">
+
+                            <label for="categoryFilter">
+                                Category
+                            </label>
+
+                            <select id="categoryFilter">
+                                <option value="">All categories</option>
+                            </select>
+
+                        </div>
+
+                        <div class="filter-group">
+
+                            <label for="sortFilter">
+                                Sort by
+                            </label>
+
+                            <select id="sortFilter">
+                                <option value="newest">Recently archived</option>
+                                <option value="oldest">Oldest archived</option>
+                                <option value="priority">Highest priority</option>
+                                <option value="title">Subject (A-Z)</option>
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                    <div class="filter-footer">
+
+                        <span>
+                            Archived records are retained for reporting.
+                        </span>
+
+                        <button
+                            class="reset-button"
+                            id="resetFilters"
+                        >
+                            <i class="fa-solid fa-filter-circle-xmark"></i>
+                            Reset filters
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Ticket ID</th>
+                                <th>Subject</th>
+                                <th>Category</th>
+                                <th>Requester</th>
+                                <th>Priority</th>
+                                <th>Archived By</th>
+                                <th>Archived At</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="archiveTable">
+                            <tr>
+                                <td colspan="8" class="empty-state">
+                                    Loading archived tickets...
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <div class="archive-note">
+
+                    <i class="fa-solid fa-circle-info"></i>
+
+                    <span>
+                        Restoring a ticket returns it to the
+                        normal workspace without changing its
+                        Closed status.
+                    </span>
+
+                </div>
+
+            </div>
+
+            <footer class="footer">
+                OkimHelps &copy; 2026 |
+                IT Service Management System
+            </footer>
+
+        </section>
+
+    </main>
+
+    <dialog
+        id="archiveModal"
+        class="ticket-modal archive-modal"
+    >
+
+        <div class="modal-header">
+
+            <div>
+                <h2 id="modalTitle">Archived ticket</h2>
+                <p>Read-only ticket information and history.</p>
+            </div>
+
+            <button
+                type="button"
+                class="icon-button"
+                id="closeModal"
+                aria-label="Close details"
+            >
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+        </div>
+
+        <div class="modal-body">
+
+            <div class="archive-banner">
+                <i class="fa-solid fa-box-archive"></i>
+                This ticket has been archived.
+            </div>
+
+            <div id="archiveDetails"></div>
+
+            <section class="comments-section">
+
+                <div class="comments-header">
+
+                    <div>
+                        <h3>
+                            <i class="fa-solid fa-comments"></i>
+                            Ticket conversation
+                        </h3>
+                        <p>Read-only conversation history</p>
+                    </div>
+
+                </div>
+
+                <div
+                    id="archiveComments"
+                    class="comments-list"
+                ></div>
+
+            </section>
+
+            <section
+                id="archiveActivity"
+                class="activity-section"
+            ></section>
+
+        </div>
+
+        <div class="modal-footer">
+
+            <button
+                type="button"
+                class="cancel-button"
+                id="cancelButton"
+            >
+                Close
+            </button>
+
+            <button
+                type="button"
+                class="primary-button"
+                id="restoreFromModal"
+            >
+                <i class="fa-solid fa-box-open"></i>
+                Restore Ticket
+            </button>
+
+        </div>
+
+    </dialog>
+
+    <div
+        id="toast"
+        class="toast"
+        role="status"
+        hidden
+    ></div>
+
+</body>
+</html>

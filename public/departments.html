@@ -1,0 +1,440 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>OkimHelps | Departments</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/tickets.css">
+    <link rel="stylesheet" href="css/users.css">
+    <link rel="stylesheet" href="css/departments.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="/css/okim-theme.css">
+<link rel="stylesheet" href="/css/okim-fixes.css">
+    <script src="/js/theme.js" defer></script>
+    <script src="js/session.js" defer></script>
+    <script src="js/departments.js" defer></script>
+<link rel="stylesheet" href="/css/okim-theme.css">
+<link rel="stylesheet" href="/css/okim-fixes.css">
+<script src="/js/theme.js" defer></script>
+</head>
+<body>
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">
+                <i class="fa-solid fa-headset"></i>
+            </div>
+            <div>
+                <h2>helpdesk.</h2>
+                <span>SERVICE MANAGEMENT</span>
+            </div>
+        </div>
+
+        <div class="nav-label">WORKSPACE</div>
+
+        <nav class="navigation">
+
+            <a href="/" class="nav-link">
+                <i class="fa-solid fa-table-columns"></i>
+                <span>Overview</span>
+            </a>
+
+            <a href="/tickets.html" class="nav-link">
+                <i class="fa-solid fa-ticket"></i>
+                <span>All Tickets</span>
+            </a>
+
+            <button class="nav-link" disabled>
+                <i class="fa-solid fa-user-clock"></i>
+                <span>My Tickets</span>
+            </button>
+
+            <button class="nav-link" disabled>
+                <i class="fa-solid fa-book"></i>
+                <span>Knowledge Base</span>
+            </button>
+
+        </nav>
+
+        <div class="nav-label">MANAGEMENT</div>
+
+        <nav class="navigation">
+
+            <button class="nav-link" disabled>
+                <i class="fa-solid fa-chart-simple"></i>
+                <span>Reports</span>
+            </button>
+
+            <a href="/users.html" class="nav-link">
+                <i class="fa-solid fa-users"></i>
+                <span>Users</span>
+            </a>
+
+            <a href="/departments.html" class="nav-link active">
+                <i class="fa-solid fa-building"></i>
+                <span>Departments</span>
+            </a>
+
+            <button class="nav-link" disabled>
+                <i class="fa-solid fa-gear"></i>
+                <span>Settings</span>
+            </button>
+
+        </nav>
+
+        <div class="sidebar-footer">
+
+            <div class="avatar" id="profileAvatar">--</div>
+
+            <div class="profile-details">
+                <strong id="profileName">Loading...</strong>
+                <small id="profileRole"></small>
+            </div>
+
+            <button
+                type="button"
+                id="logoutButton"
+                class="logout-button"
+                aria-label="Sign out"
+            >
+                <i class="fa-solid fa-right-from-bracket"></i>
+            </button>
+
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button
+                    id="menuToggle"
+                    class="icon-button"
+                    aria-label="Toggle navigation"
+                    aria-controls="sidebar"
+                >
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <h3>Management / Departments</h3>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <span id="currentDate"></span>
+
+                <button
+                    class="primary-button"
+                    id="newDepartmentButton"
+                >
+                    <i class="fa-solid fa-plus"></i>
+                    New Department
+                </button>
+
+            </div>
+
+        </header>
+
+        <section class="dashboard">
+
+            <div class="page-heading">
+                <div>
+                    <h1>Department management</h1>
+                    <p>Manage organizational departments and their support activity.</p>
+                </div>
+            </div>
+
+            <div class="stats-grid department-stats">
+
+                <div class="stat-card">
+
+                    <div>
+                        <p>Total Departments</p>
+                        <h2 id="totalDepartments">0</h2>
+                        <small>Registered departments</small>
+                    </div>
+
+                    <div class="stat-icon purple">
+                        <i class="fa-solid fa-building"></i>
+                    </div>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div>
+                        <p>Assigned Users</p>
+                        <h2 id="assignedUsers">0</h2>
+                        <small>Users with a department</small>
+                    </div>
+
+                    <div class="stat-icon blue">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div>
+                        <p>Unassigned Users</p>
+                        <h2 id="unassignedUsers">0</h2>
+                        <small>Users without a department</small>
+                    </div>
+
+                    <div class="stat-icon orange">
+                        <i class="fa-solid fa-user-clock"></i>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="panel">
+
+                <div class="panel-header">
+
+                    <div>
+                        <h3>Registered departments</h3>
+                        <p id="departmentCount">
+                            Loading departments...
+                        </p>
+                    </div>
+
+                    <button
+                        class="secondary-button"
+                        id="refreshButton"
+                    >
+                        <i class="fa-solid fa-rotate-right"></i>
+                        Refresh
+                    </button>
+
+                </div>
+
+                <div class="filter-section">
+
+                    <div class="department-filter-grid">
+
+                        <div class="filter-group">
+
+                            <label for="searchInput">
+                                Search departments
+                            </label>
+
+                            <div class="search-container">
+
+                                <i class="fa-solid fa-magnifying-glass"></i>
+
+                                <input
+                                    type="search"
+                                    id="searchInput"
+                                    placeholder="Enter department name..."
+                                    maxlength="100"
+                                >
+
+                            </div>
+
+                        </div>
+
+                        <div class="filter-group">
+
+                            <label for="sortFilter">
+                                Sort by
+                            </label>
+
+                            <select id="sortFilter">
+
+                                <option value="name_asc">
+                                    Name (A-Z)
+                                </option>
+
+                                <option value="name_desc">
+                                    Name (Z-A)
+                                </option>
+
+                                <option value="users">
+                                    Most users
+                                </option>
+
+                                <option value="tickets">
+                                    Most tickets
+                                </option>
+
+                                <option value="unresolved">
+                                    Most unresolved tickets
+                                </option>
+
+                                <option value="newest">
+                                    Newest first
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                    <div class="filter-footer">
+
+                        <span>
+                            Department overview and support activity
+                        </span>
+
+                        <button
+                            class="reset-button"
+                            id="resetFilters"
+                        >
+                            <i class="fa-solid fa-filter-circle-xmark"></i>
+                            Reset filters
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Department</th>
+                                <th>Total Users</th>
+                                <th>Active Users</th>
+                                <th>Total Tickets</th>
+                                <th>Unresolved</th>
+                                <th>Created At</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="departmentTable">
+                            <tr>
+                                <td colspan="7" class="empty-state">
+                                    Loading departments...
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <div class="department-note">
+
+                    <i class="fa-solid fa-circle-info"></i>
+
+                    <span>
+                        Departments with assigned users cannot
+                        be deleted. Reassign their users first.
+                        Ticket counts reflect requesters'
+                        current departments.
+                    </span>
+
+                </div>
+
+            </div>
+
+            <footer class="footer">
+                OkimHelps &copy; 2026 |
+                IT Service Management System
+            </footer>
+
+        </section>
+
+    </main>
+
+    <dialog id="departmentModal" class="ticket-modal department-modal">
+
+        <div class="modal-header">
+
+            <div>
+
+                <h2 id="modalTitle">
+                    Create department
+                </h2>
+
+                <p id="modalSubtitle">
+                    Add a new organizational department.
+                </p>
+
+            </div>
+
+            <button
+                type="button"
+                id="closeModal"
+                class="icon-button"
+                aria-label="Close form"
+            >
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+        </div>
+
+        <form id="departmentForm">
+
+            <div class="modal-body">
+
+                <input type="hidden" id="departmentId">
+
+                <div class="form-group">
+
+                    <label for="departmentName">
+                        Department name *
+                    </label>
+
+                    <input
+                        type="text"
+                        id="departmentName"
+                        placeholder="Enter department name"
+                        maxlength="100"
+                        required
+                    >
+
+                </div>
+
+                <p
+                    id="formError"
+                    class="form-error"
+                    role="alert"
+                ></p>
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button
+                    type="button"
+                    id="cancelButton"
+                    class="cancel-button"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="submit"
+                    id="submitButton"
+                    class="primary-button"
+                >
+                    Create Department
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+    <div id="toast" class="toast" role="status" hidden></div>
+
+</body>
+</html>

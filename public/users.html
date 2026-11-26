@@ -1,0 +1,421 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>OkimHelps | Users</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/tickets.css">
+    <link rel="stylesheet" href="css/users.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="/css/okim-theme.css">
+<link rel="stylesheet" href="/css/okim-fixes.css">
+<script src="/js/theme.js" defer></script>
+    <script src="js/session.js" defer></script>
+    <script src="js/users.js" defer></script>
+<link rel="stylesheet" href="/css/okim-theme.css">
+<link rel="stylesheet" href="/css/okim-fixes.css">
+<script src="/js/theme.js" defer></script>
+</head>
+<body>
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">
+                <i class="fa-solid fa-headset"></i>
+            </div>
+            <div>
+                <h2>helpdesk.</h2>
+                <span>SERVICE MANAGEMENT</span>
+            </div>
+        </div>
+
+        <div class="nav-label">WORKSPACE</div>
+
+        <nav class="navigation">
+
+            <a href="/" class="nav-link">
+                <i class="fa-solid fa-table-columns"></i>
+                <span>Overview</span>
+            </a>
+
+            <a href="/tickets.html" class="nav-link">
+                <i class="fa-solid fa-ticket"></i>
+                <span>All Tickets</span>
+            </a>
+
+            <button class="nav-link" disabled>
+                <i class="fa-solid fa-user-clock"></i>
+                <span>My Tickets</span>
+            </button>
+
+            <button class="nav-link" disabled>
+                <i class="fa-solid fa-book"></i>
+                <span>Knowledge Base</span>
+            </button>
+
+        </nav>
+
+        <div class="nav-label">MANAGEMENT</div>
+
+        <nav class="navigation">
+
+            <button class="nav-link" disabled>
+                <i class="fa-solid fa-chart-simple"></i>
+                <span>Reports</span>
+            </button>
+
+            <a href="/users.html" class="nav-link active">
+                <i class="fa-solid fa-users"></i>
+                <span>Users</span>
+            </a>
+
+            <button class="nav-link" disabled>
+                <i class="fa-solid fa-building"></i>
+                <span>Departments</span>
+            </button>
+
+            <button class="nav-link" disabled>
+                <i class="fa-solid fa-gear"></i>
+                <span>Settings</span>
+            </button>
+
+        </nav>
+
+        <div class="sidebar-footer">
+
+            <div class="avatar" id="profileAvatar">--</div>
+
+            <div class="profile-details">
+                <strong id="profileName">Loading...</strong>
+                <small id="profileRole"></small>
+            </div>
+
+            <button
+                type="button"
+                id="logoutButton"
+                class="logout-button"
+                aria-label="Sign out"
+            >
+                <i class="fa-solid fa-right-from-bracket"></i>
+            </button>
+
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button
+                    id="menuToggle"
+                    class="icon-button"
+                    aria-label="Toggle navigation"
+                    aria-controls="sidebar"
+                >
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <h3>Management / Users</h3>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <span id="currentDate"></span>
+
+                <button
+                    id="refreshButton"
+                    class="secondary-button"
+                >
+                    <i class="fa-solid fa-rotate-right"></i>
+                    Refresh
+                </button>
+
+            </div>
+
+        </header>
+
+        <section class="dashboard">
+
+            <div class="page-heading">
+                <div>
+                    <h1>User management</h1>
+                    <p>Manage user accounts, roles and permissions.</p>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div>
+                        <p>Total Users</p>
+                        <h2 id="totalUsers">0</h2>
+                        <small>Registered accounts</small>
+                    </div>
+
+                    <div class="stat-icon blue">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div>
+                        <p>Administrators</p>
+                        <h2 id="totalAdmins">0</h2>
+                        <small>Active administrators</small>
+                    </div>
+
+                    <div class="stat-icon purple">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div>
+                        <p>Technicians</p>
+                        <h2 id="totalTechnicians">0</h2>
+                        <small>Active IT support staff</small>
+                    </div>
+
+                    <div class="stat-icon orange">
+                        <i class="fa-solid fa-headset"></i>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div>
+                        <p>Employees</p>
+                        <h2 id="totalEmployees">0</h2>
+                        <small>Active employee accounts</small>
+                    </div>
+
+                    <div class="stat-icon green">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="panel">
+
+                <div class="panel-header">
+                    <div>
+                        <h3>Registered users</h3>
+                        <p id="userCount">Loading users...</p>
+                    </div>
+                </div>
+
+                <div class="filter-section">
+
+                    <div class="search-container">
+
+                        <i class="fa-solid fa-magnifying-glass"></i>
+
+                        <input
+                            type="search"
+                            id="searchInput"
+                            placeholder="Search by name or email..."
+                            aria-label="Search users"
+                        >
+
+                    </div>
+
+                    <div class="user-filter-grid">
+
+                        <div class="filter-group">
+                            <label for="roleFilter">Role</label>
+
+                            <select id="roleFilter">
+                                <option value="">All roles</option>
+                                <option value="admin">Admin</option>
+                                <option value="technician">Technician</option>
+                                <option value="employee">Employee</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label for="statusFilter">Account status</label>
+
+                            <select id="statusFilter">
+                                <option value="">All statuses</option>
+                                <option value="active">Active</option>
+                                <option value="inactive">Inactive</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label for="departmentFilter">Department</label>
+
+                            <select id="departmentFilter">
+                                <option value="">All departments</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="filter-footer">
+
+                        <span>Manage registered user accounts</span>
+
+                        <button
+                            class="reset-button"
+                            id="resetFilters"
+                        >
+                            <i class="fa-solid fa-filter-circle-xmark"></i>
+                            Reset filters
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>User</th>
+                                <th>Role</th>
+                                <th>Department</th>
+                                <th>Status</th>
+                                <th>Registered</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="userTable">
+                            <tr>
+                                <td colspan="6" class="empty-state">
+                                    Loading users...
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+            <footer class="footer">
+                OkimHelps &copy; 2026 |
+                IT Service Management System
+            </footer>
+
+        </section>
+
+    </main>
+
+    <dialog id="userModal" class="ticket-modal">
+
+        <div class="modal-header">
+
+            <div>
+                <h2>Edit user account</h2>
+                <p>Update roles and account permissions.</p>
+            </div>
+
+            <button
+                type="button"
+                id="closeModal"
+                class="icon-button"
+                aria-label="Close form"
+            >
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+        </div>
+
+        <form id="userForm">
+
+            <div class="modal-body">
+
+                <input type="hidden" id="userId">
+
+                <div class="form-group">
+                    <label for="userName">Full name</label>
+                    <input type="text" id="userName" readonly>
+                </div>
+
+                <div class="form-group">
+                    <label for="userEmail">Email address</label>
+                    <input type="email" id="userEmail" readonly>
+                </div>
+
+                <div class="form-group">
+                    <label for="userRole">User role</label>
+
+                    <select id="userRole" required>
+                        <option value="employee">Employee</option>
+                        <option value="technician">Technician</option>
+                        <option value="admin">Administrator</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="userDepartment">Department</label>
+
+                    <select id="userDepartment">
+                        <option value="">Unassigned</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="userStatus">Account status</label>
+
+                    <select id="userStatus" required>
+                        <option value="active">Active</option>
+                        <option value="inactive">Inactive</option>
+                    </select>
+                </div>
+
+                <div class="account-notice">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <p>
+                        Changing a user's role or deactivating
+                        an account will terminate their existing
+                        login sessions.
+                    </p>
+                </div>
+
+                <p id="formError" class="form-error" role="alert"></p>
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button
+                    type="button"
+                    id="cancelButton"
+                    class="cancel-button"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="submit"
+                    id="submitButton"
+                    class="primary-button"
+                >
+                    Save Changes
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+    <div id="toast" class="toast" role="status" hidden></div>
+
+</body>
+</html>

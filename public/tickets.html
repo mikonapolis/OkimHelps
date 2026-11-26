@@ -1,0 +1,703 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>OkimHelps | Tickets</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/comments.css">
+    <link rel="stylesheet" href="css/tickets.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="/css/okim-theme.css">
+<link rel="stylesheet" href="/css/okim-fixes.css">
+<script src="/js/theme.js" defer></script>
+    <script src="js/session.js" defer></script>
+    <script src="js/tickets.js" defer></script>
+    <script src="js/comments.js" defer></script>
+<link rel="stylesheet" href="/css/okim-theme.css">
+<link rel="stylesheet" href="/css/okim-fixes.css">
+<script src="/js/theme.js" defer></script>
+</head>
+<body>
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">
+                <i class="fa-solid fa-headset"></i>
+            </div>
+            <div>
+                <h2>helpdesk.</h2>
+                <span>SERVICE MANAGEMENT</span>
+            </div>
+        </div>
+
+        <div class="nav-label">WORKSPACE</div>
+
+        <nav class="navigation">
+
+            <a href="/" class="nav-link">
+                <i class="fa-solid fa-table-columns"></i>
+                <span>Overview</span>
+            </a>
+
+            <a href="/tickets.html" class="nav-link">
+                <i class="fa-solid fa-ticket"></i>
+                <span>All Tickets</span>
+            </a>
+
+            <a href="/tickets.html?scope=mine" class="nav-link">
+                <i class="fa-solid fa-user-clock"></i>
+                <span>My Tickets</span>
+            </a>
+
+            <button class="nav-link" disabled>
+                <i class="fa-solid fa-book"></i>
+                <span>Knowledge Base</span>
+            </button>
+
+        </nav>
+
+        <div class="nav-label">MANAGEMENT</div>
+
+        <nav class="navigation">
+
+            <button class="nav-link" disabled>
+                <i class="fa-solid fa-chart-simple"></i>
+                <span>Reports</span>
+            </button>
+
+            <a href="/users.html" class="nav-link">
+                <i class="fa-solid fa-users"></i>
+                <span>Users</span>
+            </a>
+
+            <a href="/departments.html" class="nav-link">
+                <i class="fa-solid fa-building"></i>
+                <span>Departments</span>
+            </a>
+
+            <button class="nav-link" disabled>
+                <i class="fa-solid fa-gear"></i>
+                <span>Settings</span>
+            </button>
+
+        </nav>
+
+        <div class="sidebar-footer">
+
+            <div class="avatar" id="profileAvatar">--</div>
+
+            <div class="profile-details">
+                <strong id="profileName">Loading...</strong>
+                <small id="profileRole"></small>
+            </div>
+
+            <button
+                type="button"
+                id="logoutButton"
+                class="logout-button"
+                title="Sign out"
+                aria-label="Sign out"
+            >
+                <i class="fa-solid fa-right-from-bracket"></i>
+            </button>
+
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button
+                    id="menuToggle"
+                    class="icon-button"
+                    aria-label="Toggle navigation"
+                    aria-controls="sidebar"
+                >
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <h3 id="pageBreadcrumb">
+                    Workspace / All Tickets
+                </h3>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <span id="currentDate"></span>
+
+                <button
+                    class="primary-button"
+                    id="newTicketButton"
+                >
+                    <i class="fa-solid fa-plus"></i>
+                    New Ticket
+                </button>
+
+            </div>
+
+        </header>
+
+        <section class="dashboard">
+
+            <div class="page-heading">
+
+                <div>
+                    <h1 id="pageTitle">All tickets</h1>
+                    <p id="pageDescription">
+                        Manage and track IT support requests.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="panel">
+
+                <div class="panel-header">
+
+                    <div>
+                        <h3>Support requests</h3>
+                        <p id="ticketCount">Loading tickets...</p>
+                    </div>
+
+                    <button
+                        class="secondary-button"
+                        id="refreshButton"
+                    >
+                        <i class="fa-solid fa-rotate-right"></i>
+                        Refresh
+                    </button>
+
+                </div>
+
+                <div class="filter-section">
+
+                    <div class="search-container">
+
+                        <i class="fa-solid fa-magnifying-glass"></i>
+
+                        <input
+                            type="search"
+                            id="searchInput"
+                            placeholder="Search by ID, subject, requester or technician..."
+                            aria-label="Search tickets"
+                            maxlength="200"
+                        >
+
+                    </div>
+
+                    <div class="filter-grid assignment-filter-grid">
+
+                        <div class="filter-group">
+
+                            <label for="statusFilter">Status</label>
+
+                            <select id="statusFilter">
+                                <option value="">All statuses</option>
+                                <option value="open">Open</option>
+                                <option value="in_progress">In Progress</option>
+                                <option value="pending">Pending</option>
+                                <option value="resolved">Resolved</option>
+                                <option value="closed">Closed</option>
+                            </select>
+
+                        </div>
+
+                        <div class="filter-group">
+
+                            <label for="priorityFilter">Priority</label>
+
+                            <select id="priorityFilter">
+                                <option value="">All priorities</option>
+                                <option value="low">Low</option>
+                                <option value="medium">Medium</option>
+                                <option value="high">High</option>
+                                <option value="critical">Critical</option>
+                            </select>
+
+                        </div>
+
+                        <div class="filter-group">
+
+                            <label for="categoryFilter">Category</label>
+
+                            <select id="categoryFilter">
+                                <option value="">All categories</option>
+                            </select>
+
+                        </div>
+
+                        <div class="filter-group">
+
+                            <label for="assignmentFilter">
+                                Assignment
+                            </label>
+
+                            <select id="assignmentFilter">
+                                <option value="">All assignments</option>
+                                <option value="assigned">Assigned</option>
+                                <option value="unassigned">Unassigned</option>
+                            </select>
+
+                        </div>
+
+                        <div class="filter-group">
+
+                            <label for="sortFilter">Sort by</label>
+
+                            <select id="sortFilter">
+                                <option value="newest">Newest first</option>
+                                <option value="oldest">Oldest first</option>
+                                <option value="priority_high">Highest priority</option>
+                                <option value="priority_low">Lowest priority</option>
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                    <div class="filter-footer">
+
+                        <span id="filterIndicator">
+                            Showing accessible tickets
+                        </span>
+
+                        <button
+                            class="reset-button"
+                            id="resetFilters"
+                        >
+                            <i class="fa-solid fa-filter-circle-xmark"></i>
+                            Reset filters
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Ticket ID</th>
+                                <th>Subject</th>
+                                <th>Category</th>
+                                <th>Requester</th>
+                                <th>Assigned To</th>
+                                <th>Priority</th>
+                                <th>Status</th>
+                                <th>Created At</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="ticketTable">
+                            <tr>
+                                <td colspan="9" class="empty-state">
+                                    Loading tickets...
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <div class="pagination-container">
+
+                    <div class="pagination-info">
+
+                        <span id="paginationText">
+                            Showing 0 tickets
+                        </span>
+
+                        <div class="page-size">
+
+                            <label for="pageSize">
+                                Rows per page
+                            </label>
+
+                            <select id="pageSize">
+                                <option value="10">10</option>
+                                <option value="25">25</option>
+                                <option value="50">50</option>
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                    <div class="pagination-controls">
+
+                        <button
+                            id="previousPage"
+                            class="pagination-button"
+                            aria-label="Previous page"
+                            disabled
+                        >
+                            <i class="fa-solid fa-chevron-left"></i>
+                        </button>
+
+                        <div
+                            id="pageNumbers"
+                            class="page-numbers"
+                        ></div>
+
+                        <button
+                            id="nextPage"
+                            class="pagination-button"
+                            aria-label="Next page"
+                            disabled
+                        >
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <footer class="footer">
+                OkimHelps &copy; 2026 |
+                IT Service Management System
+            </footer>
+
+        </section>
+
+    </main>
+
+    <dialog id="ticketModal" class="ticket-modal">
+
+        <div class="modal-header">
+
+            <div>
+                <h2 id="modalTitle">Create new ticket</h2>
+                <p id="modalSubtitle">
+                    Submit a new IT support request.
+                </p>
+            </div>
+
+            <button
+                type="button"
+                class="icon-button"
+                id="closeModal"
+                aria-label="Close form"
+            >
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+        </div>
+
+        <form id="ticketForm">
+
+            <div class="modal-body">
+
+                <input type="hidden" id="ticketId">
+
+                <div class="form-group">
+
+                    <label for="ticketTitle">
+                        Ticket subject *
+                    </label>
+
+                    <input
+                        type="text"
+                        id="ticketTitle"
+                        placeholder="Enter ticket subject"
+                        maxlength="200"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label for="ticketCategory">
+                            Category *
+                        </label>
+
+                        <select id="ticketCategory" required>
+                            <option value="">Select category</option>
+                        </select>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="ticketPriority">
+                            Priority *
+                        </label>
+
+                        <select id="ticketPriority" required>
+                            <option value="low">Low</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="high">High</option>
+                            <option value="critical">Critical</option>
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="ticketDescription">
+                        Description *
+                    </label>
+
+                    <textarea
+                        id="ticketDescription"
+                        rows="5"
+                        maxlength="5000"
+                        placeholder="Describe the technical issue..."
+                        required
+                    ></textarea>
+
+                </div>
+
+                <div id="editFields" hidden>
+
+                    <div class="assignment-section">
+
+                        <div class="form-group">
+
+                            <label for="assignedName">
+                                Assigned technician
+                            </label>
+
+                            <input
+                                type="text"
+                                id="assignedName"
+                                readonly
+                            >
+
+                        </div>
+
+                        <div id="assignmentFields" hidden>
+
+                            <div class="form-group">
+
+                                <label for="ticketAssignee">
+                                    Change assignment
+                                </label>
+
+                                <select id="ticketAssignee">
+                                    <option value="">Unassigned</option>
+                                </select>
+
+                            </div>
+
+                            <button
+                                type="button"
+                                id="saveAssignment"
+                                class="secondary-button assignment-save"
+                            >
+                                <i class="fa-solid fa-user-check"></i>
+                                Save Assignment
+                            </button>
+
+                            <p
+                                id="assignmentMessage"
+                                class="assignment-message"
+                                role="status"
+                            ></p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="ticketStatus">
+                            Status
+                        </label>
+
+                        <select id="ticketStatus">
+                            <option value="open">Open</option>
+                            <option value="in_progress">In Progress</option>
+                            <option value="pending">Pending</option>
+                            <option value="resolved">Resolved</option>
+                            <option value="closed">Closed</option>
+                        </select>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="ticketResolution">
+                            Resolution
+                        </label>
+
+                        <textarea
+                            id="ticketResolution"
+                            rows="4"
+                            maxlength="5000"
+                            placeholder="Describe how the issue was resolved..."
+                        ></textarea>
+
+                    </div>
+
+                </div>
+
+<section id="commentsSection" class="comments-section" hidden>
+
+    <div class="comments-header">
+
+        <div>
+            <h3>
+                <i class="fa-solid fa-comments"></i>
+                Ticket conversation
+            </h3>
+
+            <p id="commentCount">
+                Loading conversation...
+            </p>
+        </div>
+
+        <button
+            type="button"
+            id="refreshComments"
+            class="icon-button"
+            title="Refresh conversation"
+            aria-label="Refresh conversation"
+        >
+            <i class="fa-solid fa-rotate-right"></i>
+        </button>
+
+    </div>
+
+    <div
+        id="commentsList"
+        class="comments-list"
+        role="region"
+        aria-label="Ticket conversation"
+    ></div>
+
+    <div id="commentComposer" class="comment-composer" hidden>
+
+        <div class="form-group">
+
+            <label for="commentInput">
+                Add a comment
+            </label>
+
+            <textarea
+                id="commentInput"
+                rows="4"
+                maxlength="3000"
+                placeholder="Write your message here..."
+            ></textarea>
+
+            <div class="comment-character-count">
+                <span id="characterCount">0</span> / 3000
+            </div>
+
+        </div>
+
+        <div class="comment-actions">
+
+            <div class="comment-type">
+
+                <label for="commentVisibility">
+                    Visibility
+                </label>
+
+                <select id="commentVisibility">
+                    <option value="public">
+                        Public comment
+                    </option>
+
+                    <option value="internal">
+                        Internal IT note
+                    </option>
+                </select>
+
+            </div>
+
+            <button
+                type="button"
+                id="sendComment"
+                class="primary-button"
+            >
+                <i class="fa-solid fa-paper-plane"></i>
+                Send Comment
+            </button>
+
+        </div>
+
+        <div id="internalNotice" class="internal-notice" hidden>
+
+            <i class="fa-solid fa-lock"></i>
+
+            <span>
+                This note is visible only to administrators
+                and the assigned technician.
+            </span>
+
+        </div>
+
+    </div>
+
+    <div id="closedCommentNotice" class="closed-comment-notice" hidden>
+
+        <i class="fa-solid fa-lock"></i>
+
+        <span>
+            This ticket is closed. Its conversation is read-only.
+        </span>
+
+    </div>
+
+    <p
+        id="commentMessage"
+        class="comment-message"
+        role="status"
+    ></p>
+
+</section>
+
+                <p id="formError" class="form-error" role="alert"></p>
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button
+                    type="button"
+                    id="cancelButton"
+                    class="cancel-button"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="submit"
+                    id="submitButton"
+                    class="primary-button"
+                >
+                    Create Ticket
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+    <div id="toast" class="toast" role="status" hidden></div>
+
+</body>
+</html>
