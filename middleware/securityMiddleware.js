@@ -57,7 +57,8 @@ const securityHeaders = helmet({
     strictTransportSecurity: isProduction
         ? {
             maxAge: 31536000,
-            includeSubDomains: false
+            includeSubDomains: false,
+            preload: false
         }
         : false,
 
@@ -125,19 +126,38 @@ const exportLimiter = rateLimit({
     }
 });
 
-function validateAPIRequest(req, res, next) {
-    res.set("Cache-Control", "no-store");
+function getAllowedOrigins() {
+    const allowedOrigins = new Set();
 
     const port = process.env.PORT || 3000;
 
-    const allowedOrigins = new Set([
-        `http://localhost:${port}`,
-        `http://127.0.0.1:${port}`
-    ]);
+    if (!isProduction) {
+        allowedOrigins.add(
+            `http://localhost:${port}`
+        );
+
+        allowedOrigins.add(
+            `http://127.0.0.1:${port}`
+        );
+    }
 
     if (process.env.APP_ORIGIN) {
-        allowedOrigins.add(process.env.APP_ORIGIN);
+        allowedOrigins.add(
+            process.env.APP_ORIGIN
+        );
     }
+
+    return allowedOrigins;
+}
+
+function validateAPIRequest(req, res, next) {
+    res.set(
+        "Cache-Control",
+        "no-store"
+    );
+
+    const allowedOrigins =
+        getAllowedOrigins();
 
     const modificationMethods = [
         "POST",
@@ -147,13 +167,20 @@ function validateAPIRequest(req, res, next) {
     ];
 
     const isModification =
-        modificationMethods.includes(req.method);
+        modificationMethods.includes(
+            req.method
+        );
 
     const isExport =
-        /^\/reports\/export(?:\/|$)/i.test(req.path);
+        /^\/reports\/export(?:\/|$)/i.test(
+            req.path
+        );
 
-    const origin = req.get("origin");
-    const fetchSite = req.get("sec-fetch-site");
+    const origin =
+        req.get("origin");
+
+    const fetchSite =
+        req.get("sec-fetch-site");
 
     if (isModification || isExport) {
         if (
@@ -175,10 +202,28 @@ function validateAPIRequest(req, res, next) {
                 message: "Request origin is not allowed."
             });
         }
+
+        if (
+            isProduction &&
+            isModification &&
+            !origin &&
+            fetchSite !== "same-origin"
+        ) {
+            return res.status(403).json({
+                success: false,
+                message: "Unable to verify request origin."
+            });
+        }
     }
 
+    const requiresJSON = [
+        "POST",
+        "PUT",
+        "PATCH"
+    ].includes(req.method);
+
     if (
-        ["POST", "PUT", "PATCH"].includes(req.method) &&
+        requiresJSON &&
         !req.is("application/json")
     ) {
         return res.status(415).json({
@@ -188,7 +233,7 @@ function validateAPIRequest(req, res, next) {
     }
 
     if (
-        ["POST", "PUT", "PATCH"].includes(req.method) &&
+        requiresJSON &&
         (
             !req.body ||
             typeof req.body !== "object" ||
@@ -207,7 +252,13 @@ function validateAPIRequest(req, res, next) {
 function permissionsPolicy(req, res, next) {
     res.setHeader(
         "Permissions-Policy",
-        "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+        [
+            "camera=()",
+            "microphone=()",
+            "geolocation=()",
+            "payment=()",
+            "usb=()"
+        ].join(", ")
     );
 
     next();

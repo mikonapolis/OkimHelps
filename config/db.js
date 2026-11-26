@@ -1,7 +1,8 @@
-const { Pool } = require("pg");
-const dotenv = require("dotenv");
+require("dotenv").config();
 
-dotenv.config();
+const { Pool } = require("pg");
+const fs = require("fs");
+const path = require("path");
 
 const requiredVariables = [
     "DB_HOST",
@@ -11,21 +12,15 @@ const requiredVariables = [
     "DB_PASSWORD"
 ];
 
-const missingVariables = requiredVariables.filter(
-    variable => !process.env[variable]?.trim()
-);
-
-if (missingVariables.length) {
-    throw new Error(
-        `Missing database environment variables: ${
-            missingVariables.join(", ")
-        }`
-    );
+for (const variable of requiredVariables) {
+    if (!process.env[variable]) {
+        throw new Error(
+            `Missing environment variable: ${variable}`
+        );
+    }
 }
 
-const databasePort = Number(
-    process.env.DB_PORT
-);
+const databasePort = Number(process.env.DB_PORT);
 
 if (
     !Number.isInteger(databasePort) ||
@@ -43,41 +38,47 @@ const useSSL =
 
 if (isProduction && !useSSL) {
     throw new Error(
-        "Database SSL must be enabled in production."
+        "SSL is required in production."
     );
+}
+
+let sslConfiguration = false;
+
+if (useSSL) {
+    const certificatePath = path.resolve(
+        __dirname,
+        "..",
+        process.env.DB_SSL_CA_PATH ||
+            "certs/supabase-ca.crt"
+    );
+
+    sslConfiguration = {
+        rejectUnauthorized: true,
+        ca: fs.readFileSync(
+            certificatePath,
+            "utf8"
+        )
+    };
 }
 
 const pool = new Pool({
     host: process.env.DB_HOST,
-
     port: databasePort,
-
     database: process.env.DB_NAME,
-
     user: process.env.DB_USER,
-
     password: process.env.DB_PASSWORD,
-
-    max: 10,
-
+    ssl: sslConfiguration,
+    max: 5,
     idleTimeoutMillis: 30000,
-
-    connectionTimeoutMillis: 5000,
-
-    application_name: "HelpDesk Pro",
-
-    ssl: useSSL
-        ? {
-            rejectUnauthorized: true
-        }
-        : false
+    connectionTimeoutMillis: 10000,
+    application_name: "OkimHelps"
 });
 
 pool.on("error", error => {
-    console.error({
-        message: "Unexpected PostgreSQL connection error.",
-        code: error.code || null
-    });
+    console.error(
+        "Unexpected database connection error:",
+        error.message
+    );
 });
 
 module.exports = pool;
